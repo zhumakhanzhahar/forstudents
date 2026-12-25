@@ -27,6 +27,24 @@ body { background: #f9fafb; color: #0f172a; min-height: 100vh; overflow-x: hidde
   box-shadow: 0 0 10px rgba(59, 130, 246, 0.55);
   will-change: transform;
 }
+.scroll-top-btn {
+  isolation: isolate;
+}
+.scroll-top-btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -4px;
+  border-radius: inherit;
+  background: conic-gradient(from -90deg, #93c5fd var(--page-scroll-progress, 0%), rgba(96, 165, 250, 0.15) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  pointer-events: none;
+  transition: filter 180ms ease;
+}
+.scroll-top-btn:hover::before {
+  filter: drop-shadow(0 0 5px rgba(96, 165, 250, 0.8));
+}
 
 @view-transition {
   navigation: auto;

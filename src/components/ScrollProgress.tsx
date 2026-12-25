@@ -12,7 +12,9 @@ export default function ScrollProgress() {
 
       frame.current = window.requestAnimationFrame(() => {
         const scrollable = document.documentElement.scrollHeight - window.innerHeight
-        setProgress(scrollable > 0 ? window.scrollY / scrollable : 0)
+        const nextProgress = scrollable > 0 ? window.scrollY / scrollable : 0
+        setProgress(nextProgress)
+        document.documentElement.style.setProperty('--page-scroll-progress', `${nextProgress * 100}%`)
         frame.current = null
       })
     }
@@ -25,6 +27,7 @@ export default function ScrollProgress() {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
       if (frame.current !== null) window.cancelAnimationFrame(frame.current)
+      document.documentElement.style.removeProperty('--page-scroll-progress')
     }
   }, [])
 
