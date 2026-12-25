@@ -582,6 +582,10 @@ export default function HomePage() {
           .responsible-card { padding: 20px 18px !important; }
           .sample-disclaimer { font-size: 12px !important; }
         }
+        @media (max-width: 360px) {
+          .pub-nav-cta { display: none !important; }
+          .mobile-nav-pad { padding: 0 12px !important; gap: 8px !important; }
+        }
       `}</style>
 
       {/* NAV */}
