@@ -526,10 +526,10 @@ export default function HomePage() {
         @keyframes hcardBorder { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
         @keyframes hcardType { from{width:0} to{width:100%} }
         @keyframes spin { to{transform:rotate(360deg)} }
-        .hcard-wrap { position:relative;border-radius:24px;padding:2px;background:linear-gradient(135deg,#e879f9,#818cf8,#60a5fa,#f0abfc,#e879f9);background-size:300% 300%;animation:hcardBorder 3.5s ease infinite;box-shadow:0 0 55px rgba(167,139,250,0.55),0 0 110px rgba(167,139,250,0.22),0 0 8px rgba(232,121,249,0.45); }
+        .hcard-wrap { position:relative;border-radius:24px;padding:2px;background:linear-gradient(135deg,#1d4ed8,#3b82f6,#93c5fd,#60a5fa,#1d4ed8);background-size:300% 300%;animation:hcardBorder 3.5s ease infinite;box-shadow:0 0 55px rgba(37,99,235,0.32),0 0 110px rgba(37,99,235,0.14),0 0 8px rgba(96,165,250,0.35); }
         .hcard-inner { background:#fff;border-radius:22px;padding:22px 20px;text-align:left;transition:opacity 0.45s ease; }
         .hcard-topic { overflow:hidden;white-space:nowrap;animation:hcardType 1.4s steps(30,end) both; }
-        .hero-gradient-text { background:linear-gradient(135deg,#60a5fa 0%,#a78bfa 40%,#f472b6 70%,#60a5fa 100%);background-size:250% 250%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradientShift 5s ease infinite; }
+        .hero-gradient-text { background:linear-gradient(135deg,#93c5fd 0%,#60a5fa 45%,#bfdbfe 70%,#3b82f6 100%);background-size:250% 250%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradientShift 5s ease infinite; }
         .hero-badge-anim { animation:fadeInDown 0.7s ease both; }
         .hero-h1-anim { animation:fadeInUp 0.8s ease 0.1s both; }
         .hero-desc-anim { animation:fadeInUp 0.8s ease 0.25s both; }
@@ -540,9 +540,9 @@ export default function HomePage() {
         .fade-up.visible { opacity:1;transform:translateY(0); }
         .stagger-item { opacity:0;transform:translateY(24px);transition:opacity 0.5s ease,transform 0.5s ease; }
         .stagger-item.visible { opacity:1;transform:translateY(0); }
-        .hero-orb-1 { position:absolute;top:-120px;right:-80px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,0.25) 0%,transparent 70%);pointer-events:none;animation:orbFloat 7s ease-in-out infinite; }
+        .hero-orb-1 { position:absolute;top:-120px;right:-80px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,0.25) 0%,transparent 70%);pointer-events:none;animation:orbFloat 7s ease-in-out infinite; }
         .hero-orb-2 { position:absolute;bottom:-80px;left:-60px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,0.2) 0%,transparent 70%);pointer-events:none;animation:orbFloat 9s ease-in-out 1s infinite; }
-        .hero-orb-3 { position:absolute;top:30%;left:20%;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,0.12) 0%,transparent 70%);pointer-events:none;animation:orbFloat 11s ease-in-out 2s infinite; }
+        .hero-orb-3 { position:absolute;top:30%;left:20%;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,0.12) 0%,transparent 70%);pointer-events:none;animation:orbFloat 11s ease-in-out 2s infinite; }
         .feature-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
         .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1) !important; }
         .step-card { transition: transform 0.2s ease; }
@@ -551,16 +551,16 @@ export default function HomePage() {
         .review-card:hover { transform: translateY(-3px); }
         .nav-glass { background: rgba(255,255,255,0.92) !important; backdrop-filter: blur(14px); border-bottom: 1px solid rgba(226,232,240,0.8) !important; }
         .nav-dark-glass { background: rgba(15,23,42,0.96) !important; backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.07) !important; }
-        .nav-transparent { background: linear-gradient(140deg, #0f172a 0%, #1e1b4b 100%) !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; }
-        .btn-primary { background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 4px 20px rgba(99,102,241,0.35); transition: all 0.2s ease; position: relative; overflow: hidden; }
+        .nav-transparent { background: linear-gradient(140deg, #0f172a 0%, #172554 100%) !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; }
+        .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 20px rgba(37,99,235,0.35); transition: all 0.2s ease; position: relative; overflow: hidden; }
         .btn-primary::after { content:'';position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent);transform:skewX(-15deg);animation:shimmerSlide 3.5s ease-in-out 1s infinite; }
-        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(99,102,241,0.45); }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(37,99,235,0.45); }
         .btn-ghost { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); backdrop-filter: blur(8px); transition: all 0.2s ease; }
         .btn-ghost:hover { background: rgba(255,255,255,0.18); }
         .sample-disclaimer { max-width: 780px; margin: 18px auto 0; padding: 12px 16px; border: 1px solid ${isDark ? 'rgba(251,191,36,0.28)' : '#fde68a'}; border-radius: 12px; background: ${isDark ? 'rgba(120,53,15,0.18)' : '#fffbeb'}; color: ${isDark ? '#fde68a' : '#854d0e'}; font-size: 13px; line-height: 1.6; text-align: left; }
         .responsible-card { max-width: 960px; margin: 0 auto; display: flex; align-items: flex-start; gap: 18px; padding: 24px 28px; border: 1px solid ${ld}; border-radius: 18px; background: ${lc}; box-shadow: ${isDark ? '0 1px 6px rgba(0,0,0,0.3)' : '0 1px 6px rgba(0,0,0,0.05)'}; }
-        .scroll-top-btn { position:fixed; bottom:32px; right:32px; width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#2563eb,#7c3aed); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(99,102,241,0.45); transition:opacity 0.3s ease,transform 0.3s ease; z-index:999; }
-        .scroll-top-btn:hover { transform:translateY(-3px) scale(1.08); box-shadow:0 8px 28px rgba(99,102,241,0.55); }
+        .scroll-top-btn { position:fixed; bottom:32px; right:32px; width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#2563eb,#1d4ed8); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(37,99,235,0.45); transition:opacity 0.3s ease,transform 0.3s ease; z-index:999; }
+        .scroll-top-btn:hover { transform:translateY(-3px) scale(1.08); box-shadow:0 8px 28px rgba(37,99,235,0.55); }
         .scroll-top-btn svg { width:20px; height:20px; fill:none; stroke:#fff; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
         @media (max-width: 1024px) {
         }
@@ -588,7 +588,7 @@ export default function HomePage() {
       <nav className={`mobile-nav-pad ${scrolled ? (isDark ? 'nav-dark-glass' : 'nav-glass') : 'nav-transparent'}`}
         style={{ position: 'sticky', top: 0, zIndex: 100, display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 48px', height: 68, transition: 'all 0.3s ease', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-          <div style={{ width: 34, height: 34, background: 'linear-gradient(135deg, #2563eb, #7c3aed)', borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(99,102,241,0.4)' }}>
+          <div style={{ width: 34, height: 34, background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(37,99,235,0.4)' }}>
             <span style={{ color: '#fff', fontWeight: 900, fontSize: 17 }}>F</span>
           </div>
           <span style={{ fontWeight: 800, fontSize: 18, color: scrolled ? lbrand : '#fff' }}>ForStudents</span>
@@ -610,7 +610,7 @@ export default function HomePage() {
             </Link>
           )}
           {authLoading ? (
-            <div style={{ width: 120, height: 34, borderRadius: 9, background: 'rgba(99,102,241,0.2)' }} />
+            <div style={{ width: 120, height: 34, borderRadius: 9, background: 'rgba(37,99,235,0.2)' }} />
           ) : (
             <Link href={loggedIn ? '/dashboard' : '/auth'} className="btn-primary pub-nav-cta"
               style={{ padding: '9px 18px', borderRadius: 9, color: '#fff', fontWeight: 700, textDecoration: 'none', fontSize: 14, whiteSpace: 'nowrap' }}>
@@ -621,7 +621,7 @@ export default function HomePage() {
       </nav>
 
       {/* HERO */}
-      <section className="hero-pad" style={{ background: 'linear-gradient(140deg, #0f172a 0%, #1e1b4b 45%, #1d4ed8 100%)', padding: '110px 60px 130px', textAlign: 'center', position: 'relative' }}>
+      <section className="hero-pad" style={{ background: 'linear-gradient(140deg, #0f172a 0%, #172554 45%, #1d4ed8 100%)', padding: '110px 60px 130px', textAlign: 'center', position: 'relative' }}>
         <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
           <div className="hero-orb-1" />
           <div className="hero-orb-2" />
@@ -657,12 +657,12 @@ export default function HomePage() {
                 {/* Logo + lang badge */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-                    <div style={{ width: 28, height: 28, background: 'linear-gradient(135deg,#2563eb,#7c3aed)', borderRadius: 7, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <div style={{ width: 28, height: 28, background: 'linear-gradient(135deg,#2563eb,#1d4ed8)', borderRadius: 7, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                       <span style={{ color: '#fff', fontWeight: 900, fontSize: 13 }}>F</span>
                     </div>
                     <span style={{ fontWeight: 800, fontSize: 14, color: '#1e293b' }}>ForStudents</span>
                   </div>
-                  <div style={{ background: 'linear-gradient(135deg,#2563eb,#7c3aed)', color: '#fff', fontSize: 10, fontWeight: 700, padding: '3px 10px', borderRadius: 100, letterSpacing: '0.06em' }}>
+                  <div style={{ background: 'linear-gradient(135deg,#2563eb,#1d4ed8)', color: '#fff', fontSize: 10, fontWeight: 700, padding: '3px 10px', borderRadius: 100, letterSpacing: '0.06em' }}>
                     {HERO_CARD_LANGS[hli].code}
                   </div>
                 </div>
@@ -678,15 +678,15 @@ export default function HomePage() {
                 {/* Phase: typing — progress bar */}
                 {hphase === 0 && (
                   <div style={{ height: 7, background: '#f1f5f9', borderRadius: 10, overflow: 'hidden', marginBottom: 13 }}>
-                    <div style={{ width: '60%', height: '100%', background: 'linear-gradient(90deg,#2563eb,#7c3aed)', borderRadius: 10 }} />
+                    <div style={{ width: '60%', height: '100%', background: 'linear-gradient(90deg,#2563eb,#1d4ed8)', borderRadius: 10 }} />
                   </div>
                 )}
 
                 {/* Phase: loading spinner */}
                 {hphase === 1 && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 0', marginBottom: 4 }}>
-                    <div style={{ width: 15, height: 15, border: '2px solid #7c3aed', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 0.7s linear infinite', flexShrink: 0 }} />
-                    <span style={{ fontSize: 13, color: '#7c3aed', fontWeight: 600 }}>Генерация текста...</span>
+                    <div style={{ width: 15, height: 15, border: '2px solid #2563eb', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 0.7s linear infinite', flexShrink: 0 }} />
+                    <span style={{ fontSize: 13, color: '#2563eb', fontWeight: 600 }}>Генерация текста...</span>
                   </div>
                 )}
 
@@ -844,7 +844,7 @@ export default function HomePage() {
                 <div style={{ height: 14, background: ld, borderRadius: 4, width: '82%' }} />
               </div>
               <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Link href={loggedIn ? '/dashboard' : '/auth'} style={{ padding: '12px 28px', borderRadius: 10, background: 'linear-gradient(135deg,#2563eb,#7c3aed)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', boxShadow: '0 4px 16px rgba(99,102,241,0.4)' }}>
+                <Link href={loggedIn ? '/dashboard' : '/auth'} style={{ padding: '12px 28px', borderRadius: 10, background: 'linear-gradient(135deg,#2563eb,#1d4ed8)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', boxShadow: '0 4px 16px rgba(37,99,235,0.4)' }}>
                   {loggedIn ? p.sampleCtaLoggedIn : p.sampleCta}
                 </Link>
               </div>
@@ -866,7 +866,7 @@ export default function HomePage() {
           {p.steps.map((s, i) => (
             <div key={i} className="step-card stagger-item" style={{ background: lc, borderRadius: 16, padding: '28px 22px', border: `1px solid ${ld}`, position: 'relative', overflow: 'hidden', boxShadow: isDark ? '0 1px 6px rgba(0,0,0,0.3)' : '0 1px 6px rgba(0,0,0,0.05)', transitionDelay: `${i * 0.1}s` }}>
               <div style={{ position: 'absolute', top: -10, right: 10, fontSize: 64, fontWeight: 900, color: ldl, lineHeight: 1, userSelect: 'none' }}>{s.n}</div>
-              <div style={{ width: 42, height: 42, background: 'linear-gradient(135deg, #2563eb, #7c3aed)', borderRadius: 11, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 18, boxShadow: '0 3px 12px rgba(99,102,241,0.3)' }}>
+              <div style={{ width: 42, height: 42, background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', borderRadius: 11, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 18, boxShadow: '0 3px 12px rgba(37,99,235,0.3)' }}>
                 <span style={{ color: '#fff', fontWeight: 900, fontSize: 14 }}>{s.n}</span>
               </div>
               <h3 style={{ fontSize: 16, fontWeight: 800, marginBottom: 8, color: lt }}>{s.t}</h3>
@@ -879,7 +879,7 @@ export default function HomePage() {
       {/* FEATURES */}
       <section className="section-pad" style={{ padding: '90px 60px', background: lb, borderTop: `1px solid ${ldl}` }}>
         <div className="fade-up" style={{ textAlign: 'center', marginBottom: 60 }}>
-          <div style={{ display: 'inline-block', background: isDark ? 'rgba(124,58,237,0.15)' : '#f5f3ff', border: `1px solid ${isDark ? 'rgba(124,58,237,0.3)' : '#ddd6fe'}`, borderRadius: 100, padding: '5px 16px', fontSize: 12, color: '#7c3aed', marginBottom: 16, fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+          <div style={{ display: 'inline-block', background: isDark ? 'rgba(37,99,235,0.15)' : '#eff6ff', border: `1px solid ${isDark ? 'rgba(37,99,235,0.3)' : '#bfdbfe'}`, borderRadius: 100, padding: '5px 16px', fontSize: 12, color: '#2563eb', marginBottom: 16, fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
             {p.whyBadge}
           </div>
           <h2 style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 900, color: lt, letterSpacing: '-1.5px', margin: 0 }}>{p.whyTitle}</h2>
@@ -929,7 +929,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA BANNER */}
-      <section className="cta-mobile fade-up" style={{ margin: '60px 60px 60px', background: 'linear-gradient(135deg, #1e1b4b 0%, #2563eb 50%, #7c3aed 100%)', borderRadius: 24, padding: '60px 72px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 24, position: 'relative', overflow: 'hidden' }}>
+      <section className="cta-mobile fade-up" style={{ margin: '60px 60px 60px', background: 'linear-gradient(135deg, #172554 0%, #2563eb 55%, #1d4ed8 100%)', borderRadius: 24, padding: '60px 72px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 24, position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', top: -60, right: -60, width: 280, height: 280, borderRadius: '50%', background: 'rgba(255,255,255,0.06)', pointerEvents: 'none' }} />
         <div style={{ position: 'relative', zIndex: 1 }}>
           <h2 style={{ color: '#fff', fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 900, margin: '0 0 10px', letterSpacing: '-1px' }}>{p.bannerT}</h2>
@@ -951,19 +951,19 @@ export default function HomePage() {
             </a>
             <div style={{ display: 'flex', gap: 10 }}>
               <a href="https://wa.me/77073332313" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
-                style={{ width: 40, height: 40, borderRadius: 10, background: 'linear-gradient(135deg,#2563eb,#7c3aed)', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', flexShrink: 0 }}>
+                style={{ width: 40, height: 40, borderRadius: 10, background: 'linear-gradient(135deg,#2563eb,#1d4ed8)', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', flexShrink: 0 }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               </a>
               <a href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube"
-                style={{ width: 40, height: 40, borderRadius: 10, background: 'linear-gradient(135deg,#2563eb,#7c3aed)', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', flexShrink: 0 }}>
+                style={{ width: 40, height: 40, borderRadius: 10, background: 'linear-gradient(135deg,#2563eb,#1d4ed8)', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', flexShrink: 0 }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
               </a>
               <a href="https://t.me/zh023" target="_blank" rel="noopener noreferrer" aria-label="Telegram"
-                style={{ width: 40, height: 40, borderRadius: 10, background: 'linear-gradient(135deg,#2563eb,#7c3aed)', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', flexShrink: 0 }}>
+                style={{ width: 40, height: 40, borderRadius: 10, background: 'linear-gradient(135deg,#2563eb,#1d4ed8)', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', flexShrink: 0 }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
               </a>
               <a href="https://www.instagram.com/forstudents.online" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                style={{ width: 40, height: 40, borderRadius: 10, background: 'linear-gradient(135deg,#2563eb,#7c3aed)', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', flexShrink: 0 }}>
+                style={{ width: 40, height: 40, borderRadius: 10, background: 'linear-gradient(135deg,#2563eb,#1d4ed8)', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', flexShrink: 0 }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
               </a>
             </div>
@@ -976,7 +976,7 @@ export default function HomePage() {
         {/* Bottom bar: logo left, legal links right */}
         <div className="footer-mobile" style={{ borderTop: `1px solid ${ld}`, padding: '22px 60px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, background: lb }}>
           <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none', flexShrink: 0 }}>
-            <div style={{ width: 30, height: 30, background: 'linear-gradient(135deg, #2563eb, #7c3aed)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 30, height: 30, background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <span style={{ color: '#fff', fontWeight: 900, fontSize: 14 }}>F</span>
             </div>
             <span style={{ fontWeight: 800, fontSize: 15, color: lt }}>ForStudents</span>
