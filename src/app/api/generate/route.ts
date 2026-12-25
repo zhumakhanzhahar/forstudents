@@ -492,7 +492,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    return NextResponse.json({ article })
+    return NextResponse.json({ article, used: newUsed })
   } catch (error: unknown) {
     console.error('[api/generate] Request failed', error)
     const isProviderError = error instanceof Anthropic.APIError

@@ -1,5 +1,7 @@
 import { redirect } from 'next/navigation'
 import { createServerSupabaseClient } from '@/lib/supabase'
+import { getCurrentArticleUsage } from '@/lib/article-quota'
+import type { Profile } from '@/types/database'
 import DashboardClient from './DashboardClient'
 
 export default async function DashboardPage() {
@@ -13,5 +15,13 @@ export default async function DashboardPage() {
     supabase.from('articles').select('*').eq('user_id', user.id).order('created_at', { ascending: false }),
   ])
 
-  return <DashboardClient profile={profile} initialArticles={articles ?? []} />
+  const currentProfile = profile as Profile | null
+  const initialUsedCount = currentProfile
+    ? getCurrentArticleUsage(
+        currentProfile.articles_used_this_month,
+        currentProfile.articles_reset_at,
+      )
+    : 0
+
+  return <DashboardClient profile={currentProfile} initialArticles={articles ?? []} initialUsedCount={initialUsedCount} />
 }

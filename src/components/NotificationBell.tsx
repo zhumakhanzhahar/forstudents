@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@/lib/supabase'
 import { useLang } from '@/lib/LanguageContext'
 import { PLAN_LIMITS } from '@/types/database'
+import { getCurrentArticleUsage } from '@/lib/article-quota'
 import Link from 'next/link'
 
 type Notif = { id: string; type: 'warn' | 'error' | 'info'; msg: string; link?: string }
@@ -41,14 +42,17 @@ export default function NotificationBell() {
 
         const { data: profile } = await supabase
           .from('profiles')
-          .select('plan, articles_used_this_month')
+          .select('plan, articles_used_this_month, articles_reset_at')
           .eq('id', user.id)
           .single()
 
         if (!profile) return
 
         const plan = (profile as any).plan
-        const used = (profile as any).articles_used_this_month ?? 0
+        const used = getCurrentArticleUsage(
+          (profile as any).articles_used_this_month,
+          (profile as any).articles_reset_at,
+        )
         const limit = PLAN_LIMITS[plan]
 
         const notifs: Notif[] = []

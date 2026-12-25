@@ -11,9 +11,9 @@ import AppNav from '@/components/AppNav'
 
 type CitationStyle = 'gost' | 'apa' | 'mla'
 
-interface Props { profile: Profile | null; initialArticles: Article[] }
+interface Props { profile: Profile | null; initialArticles: Article[]; initialUsedCount: number }
 
-export default function DashboardClient({ profile, initialArticles }: Props) {
+export default function DashboardClient({ profile, initialArticles, initialUsedCount }: Props) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const supabase = createClient()
@@ -37,7 +37,7 @@ export default function DashboardClient({ profile, initialArticles }: Props) {
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const progressIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
-  const [usedCount, setUsedCount] = useState(profile?.articles_used_this_month ?? 0)
+  const [usedCount, setUsedCount] = useState(initialUsedCount)
   const LOCALE_MAP: Record<string, string> = { kz: 'kk-KZ', ar: 'ar-SA', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', pt: 'pt-BR', en: 'en-US', ru: 'ru-RU' }
   const dateLocale = LOCALE_MAP[locale] ?? 'ru-RU'
   const isPlanExpired = !!(profile?.plan_expires_at && new Date(profile.plan_expires_at) < new Date())
@@ -69,6 +69,30 @@ export default function DashboardClient({ profile, initialArticles }: Props) {
     return () => { if (progressIntervalRef.current) clearInterval(progressIntervalRef.current) }
   }, [generating])
 
+  useEffect(() => {
+    if (!profile?.articles_reset_at) return
+
+    let resetAt = Date.parse(profile.articles_reset_at)
+    if (!Number.isFinite(resetAt)) return
+
+    let timer: ReturnType<typeof setTimeout>
+    const scheduleReset = () => {
+      const delay = resetAt - Date.now()
+      if (delay > 0) {
+        timer = setTimeout(scheduleReset, delay)
+        return
+      }
+
+      setUsedCount(0)
+      const now = new Date()
+      resetAt = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)
+      timer = setTimeout(scheduleReset, resetAt - Date.now())
+    }
+
+    scheduleReset()
+    return () => clearTimeout(timer)
+  }, [profile?.articles_reset_at])
+
   const handleLogout = async () => { await supabase.auth.signOut(); router.push('/'); router.refresh() }
 
   const handleGenerate = async () => {
@@ -84,7 +108,7 @@ export default function DashboardClient({ profile, initialArticles }: Props) {
         setError(res.status === 429 ? d.limitMsg(data.limit) : d.generationError)
         return
       }
-      setUsedCount(prev => prev + 1)
+      setUsedCount(data.used)
       setArticles(prev => [data.article, ...prev])
       setTopic('')
       router.push(`/articles/${data.article.id}`)

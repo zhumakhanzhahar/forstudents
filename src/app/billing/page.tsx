@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation'
 import { useLang } from '@/lib/LanguageContext'
 import AppNav from '@/components/AppNav'
 import { PLAN_LIMITS } from '@/types/database'
+import { getCurrentArticleUsage } from '@/lib/article-quota'
 
 export default function BillingPage() {
   const { t, theme, isDark, toggleDark, locale } = useLang()
@@ -75,7 +76,7 @@ export default function BillingPage() {
   if (loading) return <main style={{ background: c.bg, minHeight: '100vh' }} />
 
   const plan: string = profile?.plan || 'free'
-  const used: number = profile?.articles_used_this_month || 0
+  const used: number = getCurrentArticleUsage(profile?.articles_used_this_month, profile?.articles_reset_at)
   const limit: number = (PLAN_LIMITS as any)[plan] ?? 3
   const pct = limit === -1 ? 0 : Math.min(100, Math.round((used / limit) * 100))
 
