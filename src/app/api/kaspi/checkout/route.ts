@@ -1,9 +1,10 @@
 // @ts-nocheck
 import { NextRequest, NextResponse } from 'next/server'
+import { createHmac } from 'crypto'
 import { createServerSupabaseClient } from '@/lib/supabase'
 
 const PLAN_PRICES: Record<string, number> = {
-  basic:   1499,
+  basic:   2799,
   student: 2799,
   pro:     5499,
 }
@@ -29,9 +30,13 @@ export async function POST(req: NextRequest) {
     const amount = PLAN_PRICES[plan]
     if (!amount) return NextResponse.json({ error: 'Invalid plan' }, { status: 400 })
 
-    // Encode userId + plan into externalId so webhook can decode without DB lookup
+    // Signed externalId prevents callers from forging the user or plan in the webhook.
+    const secret = process.env.KASPI_WEBHOOK_SECRET
+    if (!secret) return NextResponse.json({ error: 'Kaspi webhook is not configured' }, { status: 503 })
     const payload = `${user.id}:${plan}:${Date.now()}`
-    const externalId = Buffer.from(payload).toString('base64url')
+    const encodedPayload = Buffer.from(payload).toString('base64url')
+    const signature = createHmac('sha256', secret).update(encodedPayload).digest('hex')
+    const externalId = `${encodedPayload}.${signature}`
 
     const appUrl = process.env.NEXT_PUBLIC_APP_URL?.replace('http://localhost:3000', 'https://www.forstudents.online') || 'https://www.forstudents.online'
 

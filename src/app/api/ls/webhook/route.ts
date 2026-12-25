@@ -54,6 +54,7 @@ export async function POST(req: NextRequest) {
     const { error } = await db.from('profiles').update({
       plan,
       articles_used_this_month: 0,
+      articles_reset_at: new Date().toISOString(),
       plan_expires_at: expires,
     } as any).eq('id', userId)
     if (error) console.error('Webhook update error:', error)
@@ -67,6 +68,7 @@ export async function POST(req: NextRequest) {
     const expires = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
     await db.from('profiles').update({
       articles_used_this_month: 0,
+      articles_reset_at: new Date().toISOString(),
       plan_expires_at: expires,
     } as any).eq('email', userEmail)
   }

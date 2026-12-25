@@ -96,7 +96,10 @@ export default function BillingPage() {
         @media (max-width: 600px) {
           .billing-plan-header { flex-direction: column !important; align-items: flex-start !important; gap: 12px !important; }
           .billing-plan-buttons { width: 100% !important; }
-          .billing-card { padding: 16px 16px !important; }
+          .billing-card { padding: 16px !important; }
+          .billing-main-card { padding: 16px !important; }
+          .billing-promo-row { flex-direction: column !important; }
+          .billing-promo-row input, .billing-promo-row button { width: 100% !important; }
           .billing-history-scroll { overflow-x: auto !important; }
           .billing-history-inner { min-width: 440px; }
         }
@@ -115,7 +118,7 @@ export default function BillingPage() {
         </div>
 
         {/* Current Plan */}
-        <div style={{ background: c.card, border: `2px solid ${planColor}`, borderRadius: 16, padding: '22px 26px', marginBottom: 16, boxShadow: `0 2px 12px ${c.shadow}` }}>
+        <div className="billing-main-card" style={{ background: c.card, border: `2px solid ${planColor}`, borderRadius: 16, padding: '22px 26px', marginBottom: 16, boxShadow: `0 2px 12px ${c.shadow}` }}>
           <div className="billing-plan-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
             <div>
               <p style={{ fontSize: 11, color: c.textMuted, margin: '0 0 4px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1 }}>{b.currentPlanLabel}</p>
@@ -178,10 +181,10 @@ export default function BillingPage() {
         </div>
 
         {/* Promo Code */}
-        <div style={cardStyle}>
+        <div className="billing-card" style={cardStyle}>
           <h2 style={{ fontSize: 15, fontWeight: 800, color: c.text, margin: '0 0 6px' }}>{b.promoTitle}</h2>
           <p style={{ fontSize: 13, color: c.textMuted, margin: '0 0 16px' }}>{b.promoDesc}</p>
-          <div style={{ display: 'flex', gap: 10 }}>
+          <div className="billing-promo-row" style={{ display: 'flex', gap: 10 }}>
             <input
               value={promoCode}
               onChange={e => setPromoCode(e.target.value.toUpperCase())}
@@ -200,14 +203,12 @@ export default function BillingPage() {
         </div>
 
         {/* Kaspi Payment */}
-        <div style={cardStyle}>
+        <div className="billing-card" style={cardStyle}>
           <h2 style={{ fontSize: 15, fontWeight: 800, color: c.text, margin: '0 0 6px' }}>{b.kaspiTitle}</h2>
           <p style={{ fontSize: 13, color: c.textMuted, margin: '0 0 16px' }}>{b.kaspiDesc}</p>
           <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', alignItems: 'center' }}>
-            <div style={{ width: 110, height: 110, background: c.toggleBg, borderRadius: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', border: `1px solid ${c.border}`, flexShrink: 0 }}>
-              <div style={{ fontSize: 36 }}>📱</div>
-              <div style={{ fontSize: 10, color: c.textMuted, marginTop: 4 }}>{b.kaspiQr}</div>
-              <div style={{ fontSize: 9, color: c.textLight }}>{b.kaspiQrSub}</div>
+            <div style={{ flexShrink: 0, width: 180, overflow: 'hidden', borderRadius: 12, border: `1px solid ${c.border}` }}>
+              <img src="/kaspi-qr.png" alt="Kaspi QR" style={{ width: 180, display: 'block' }} />
             </div>
             <div>
               <p style={{ fontSize: 13, color: c.textMuted, margin: '0 0 12px', lineHeight: 1.7 }}>
@@ -223,7 +224,7 @@ export default function BillingPage() {
         </div>
 
         {/* Cashback */}
-        <div style={cardStyle}>
+        <div className="billing-card" style={cardStyle}>
           <h2 style={{ fontSize: 15, fontWeight: 800, color: c.text, margin: '0 0 6px' }}>{b.cashbackTitle}</h2>
           <p style={{ fontSize: 13, color: c.textMuted, margin: '0 0 16px' }}>{b.cashbackDesc}</p>
           <div style={{ background: c.toggleBg, borderRadius: 10, padding: '14px 16px', border: `1px solid ${c.border}` }}>
@@ -238,7 +239,7 @@ export default function BillingPage() {
         </div>
 
         {/* Payment History */}
-        <div style={{ ...cardStyle, marginBottom: 0 }}>
+        <div className="billing-card" style={{ ...cardStyle, marginBottom: 0 }}>
           <h2 style={{ fontSize: 15, fontWeight: 800, color: c.text, margin: '0 0 16px' }}>{b.historyTitle}</h2>
           {plan !== 'free' && profile?.plan_expires_at ? (() => {
             const expiry = new Date(profile.plan_expires_at)

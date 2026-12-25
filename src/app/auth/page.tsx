@@ -7,8 +7,6 @@ import { useRouter } from 'next/navigation'
 import { useLang } from '@/lib/LanguageContext'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 
-const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
-
 const DISPOSABLE_DOMAINS = new Set([
   'mailinator.com','guerrillamail.com','guerrillamailblock.com','guerrillamail.info',
   'guerrillamail.biz','guerrillamail.de','guerrillamail.net','guerrillamail.org',
@@ -187,6 +185,8 @@ function isDisposableEmail(email: string): boolean {
   return DISPOSABLE_DOMAINS.has(domain)
 }
 
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
+
 export default function AuthPage() {
   const { t, theme, isDark, toggleDark } = useLang()
   const a = t.auth
@@ -199,62 +199,22 @@ export default function AuthPage() {
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState('')
   const [captchaToken, setCaptchaToken] = useState('')
-  const turnstileRef = useRef<HTMLDivElement>(null)
-  const widgetId = useRef<string | null>(null)
+  const [captchaReady, setCaptchaReady] = useState(null) // null=loading, true=rendered, false=blocked by ISP
+  const widgetContainerRef = useRef(null)
+  const widgetIdRef = useRef(null)
   const router = useRouter()
   const supabase = createClient()
-
-  useEffect(() => {
-    if (!TURNSTILE_SITE_KEY) return
-    const scriptId = 'cf-turnstile-script'
-    if (!document.getElementById(scriptId)) {
-      const script = document.createElement('script')
-      script.id = scriptId
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
-      script.async = true; script.defer = true
-      document.head.appendChild(script)
-    }
-    window.__turnstileCb = (token: string) => setCaptchaToken(token)
-    window.__turnstileExpired = () => setCaptchaToken('')
-  }, [])
-
-  useEffect(() => {
-    if (!TURNSTILE_SITE_KEY || mode !== 'register' || !turnstileRef.current) return
-    const tryRender = () => {
-      if (window.turnstile && turnstileRef.current && widgetId.current === null) {
-        widgetId.current = window.turnstile.render(turnstileRef.current, {
-          sitekey: TURNSTILE_SITE_KEY,
-          callback: '__turnstileCb',
-          'expired-callback': '__turnstileExpired',
-          theme: isDark ? 'dark' : 'light',
-        })
-      }
-    }
-    tryRender()
-    const t = setInterval(tryRender, 300)
-    return () => { clearInterval(t) }
-  }, [mode, isDark])
-
-  useEffect(() => {
-    if (mode !== 'register') {
-      if (widgetId.current !== null && window.turnstile) {
-        window.turnstile.remove(widgetId.current)
-        widgetId.current = null
-      }
-      setCaptchaToken('')
-    }
-  }, [mode])
 
   const handleSubmit = async () => {
     setError(''); setSuccess('')
     if (!email || !password) { setError(a.errFillAll); return }
     if (password.length < 6) { setError(a.errShortPass); return }
     if (mode === 'register' && isDisposableEmail(email)) {
-      setError('Временные/одноразовые почты не допускаются. Используйте постоянный email.')
+      setError(a.errDisposable)
       return
     }
-    if (mode === 'register' && TURNSTILE_SITE_KEY && !captchaToken) {
-      setError('Пожалуйста, подтвердите что вы не робот')
+    if (mode === 'register' && captchaReady === true && !captchaToken) {
+      setError(a.errCaptcha)
       return
     }
     setLoading(true)
@@ -267,6 +227,13 @@ export default function AuthPage() {
           else setError(a.errLoginFail)
         } else { router.push('/dashboard') }
       } else {
+        if (captchaToken) {
+          try {
+            const vr = await fetch('/api/verify-captcha', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: captchaToken }) })
+            const vd = await vr.json()
+            if (!vd.success) { setError(a.errCaptcha); return }
+          } catch { /* verify endpoint unreachable — proceed */ }
+        }
         const { error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: name } } })
         if (error) {
           if (error.message.includes('already registered')) setError(a.errAlreadyReg)
@@ -284,6 +251,43 @@ export default function AuthPage() {
     })
     if (error) setError(a.errGoogle)
   }
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || mode !== 'register') {
+      if (mode !== 'register') { setCaptchaToken(''); setCaptchaReady(null) }
+      return
+    }
+    const doRender = () => {
+      if (!widgetContainerRef.current || !window.turnstile) return
+      if (widgetIdRef.current) { try { window.turnstile.remove(widgetIdRef.current) } catch {} }
+      widgetIdRef.current = window.turnstile.render(widgetContainerRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        callback: token => setCaptchaToken(token),
+        'error-callback': () => setCaptchaToken(''),
+        'expired-callback': () => setCaptchaToken(''),
+        theme: isDark ? 'dark' : 'light',
+      })
+      setCaptchaReady(true)
+    }
+    if (window.turnstile) { doRender(); return }
+    const existing = document.getElementById('cf-turnstile-script')
+    if (!existing) {
+      const script = document.createElement('script')
+      script.id = 'cf-turnstile-script'
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+      script.async = true
+      script.onload = doRender
+      script.onerror = () => setCaptchaReady(false) // ISP blocked — allow form without captcha
+      document.head.appendChild(script)
+    }
+    return () => {
+      if (widgetIdRef.current && window.turnstile) {
+        try { window.turnstile.remove(widgetIdRef.current) } catch {}
+        widgetIdRef.current = null
+      }
+      setCaptchaToken('')
+    }
+  }, [mode, isDark])
 
   const inputStyle: React.CSSProperties = {
     width: '100%', padding: '13px 16px', borderRadius: 10, border: `1.5px solid ${c.border}`,
@@ -423,7 +427,14 @@ export default function AuthPage() {
                   placeholder={a.passwordPlaceholder} onKeyDown={e => e.key === 'Enter' && handleSubmit()} style={inputStyle} />
               </div>
               {mode === 'register' && TURNSTILE_SITE_KEY && (
-                <div><div ref={turnstileRef} /></div>
+                <div>
+                  <div ref={widgetContainerRef} style={{ display: captchaReady === true ? 'block' : 'none' }} />
+                  {captchaReady === false && (
+                    <div style={{ fontSize: 12, color: '#f59e0b', padding: '4px 0' }}>
+                      ⚠️ Защита от ботов недоступна в вашей сети — продолжите без неё
+                    </div>
+                  )}
+                </div>
               )}
               <button onClick={handleSubmit} disabled={loading} style={{
                 width: '100%', padding: '14px', borderRadius: 11, border: 'none',

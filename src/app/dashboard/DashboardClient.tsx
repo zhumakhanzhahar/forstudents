@@ -80,13 +80,16 @@ export default function DashboardClient({ profile, initialArticles }: Props) {
         body: JSON.stringify({ topic, type: articleType, lang, wordCount, citationStyle, specialty }),
       })
       const data = await res.json()
-      if (!res.ok) { setError(res.status === 429 ? d.limitMsg(data.limit) : data.error || 'Error'); return }
+      if (!res.ok) {
+        setError(res.status === 429 ? d.limitMsg(data.limit) : d.generationError)
+        return
+      }
       setUsedCount(prev => prev + 1)
       setArticles(prev => [data.article, ...prev])
       setTopic('')
       router.push(`/articles/${data.article.id}`)
-    } catch (err: any) {
-      setError(err.message || d.networkError)
+    } catch {
+      setError(d.networkError)
     } finally {
       setGenerating(false)
     }
@@ -235,12 +238,44 @@ export default function DashboardClient({ profile, initialArticles }: Props) {
             </div>
           </div>
 
-          <div className="gen-card-inner" style={{ padding: '1.75rem 2rem 2rem' }}>
+          <div className="gen-card-inner" style={{ padding: '1.75rem 2rem 2rem', position: 'relative' }}>
 
             {isAtLimit && (
-              <div style={{ background: c.dangerLight, border: `1px solid ${c.danger}`, borderRadius: 12, padding: '13px 16px', marginBottom: '1.5rem', fontSize: 13, color: c.danger, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontSize: 16 }}>⚠️</span>
-                <span>{d.limitMsg(limit)}{' '}<Link href="/pricing" style={{ fontWeight: 700, color: c.danger, textDecoration: 'underline' }}>{d.upgradePlan}</Link></span>
+              <div style={{
+                position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
+                background: isDark ? 'rgba(15,23,42,0.94)' : 'rgba(249,250,251,0.94)',
+                zIndex: 10, borderRadius: '0 0 24px 24px',
+                display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+                padding: '2rem', textAlign: 'center', backdropFilter: 'blur(6px)',
+              }}>
+                <div style={{ fontSize: 56, marginBottom: 18, lineHeight: 1 }}>{isPlanExpired ? '⏰' : '🔒'}</div>
+                <h2 style={{ fontSize: 22, fontWeight: 900, color: c.text, margin: '0 0 12px' }}>
+                  {isPlanExpired ? d.planExpiredBanner : d.limitMsg(limit)}
+                </h2>
+                <p style={{ fontSize: 14, color: c.textMuted, margin: '0 0 28px', maxWidth: 380 }}>
+                  {isPlanExpired
+                    ? ({ ru: 'Продлите или купите тариф, чтобы продолжить создавать статьи.', kz: 'Мақала жасауды жалғастыру үшін тарифті жаңартыңыз немесе сатып алыңыз.', en: 'Renew or purchase a plan to continue generating articles.', es: 'Renueva o compra un plan para continuar generando artículos.', pt: 'Renove ou compre um plano para continuar gerando artigos.', ar: 'جدّد خطتك أو اشتر خطة جديدة لمواصلة إنشاء المقالات.', fr: 'Renouvelez ou achetez un plan pour continuer à générer des articles.', de: 'Erneuern oder kaufen Sie einen Plan, um Artikel weiterhin zu erstellen.' } as Record<string,string>)[locale] ?? 'Renew or purchase a plan to continue generating articles.'
+                    : ({ ru: 'Вы использовали все статьи этого месяца. Обновите тариф, чтобы продолжить.', kz: 'Осы айдың барлық мақалаларын жаздыңыз. Жалғастыру үшін тарифті жаңартыңыз.', en: "You've used all your articles this month. Upgrade to continue.", es: 'Has agotado todos los artículos de este mes. Actualiza tu plan para continuar.', pt: 'Você usou todos os artigos deste mês. Atualize seu plano para continuar.', ar: 'لقد استنفدت جميع مقالاتك هذا الشهر. قم بترقية خطتك للمتابعة.', fr: 'Vous avez utilisé tous vos articles ce mois-ci. Mettez à niveau pour continuer.', de: 'Sie haben alle Artikel dieses Monats verbraucht. Upgraden Sie, um fortzufahren.' } as Record<string,string>)[locale] ?? "You've used all your articles this month. Upgrade to continue."
+                  }
+                </p>
+                <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+                  <Link href="/pricing" style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none',
+                    background: 'linear-gradient(135deg,#2563eb,#7c3aed)',
+                    color: '#fff', borderRadius: 13, padding: '13px 30px',
+                    fontSize: 15, fontWeight: 800,
+                    boxShadow: '0 4px 16px rgba(99,102,241,0.35)',
+                  }}>
+                    {d.upgradePlan}
+                  </Link>
+                  <Link href="/billing" style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none',
+                    background: c.card, color: c.text, borderRadius: 13, padding: '13px 24px',
+                    fontSize: 14, fontWeight: 700, border: `1.5px solid ${c.border}`,
+                  }}>
+                    {d.planExpiredRenew}
+                  </Link>
+                </div>
               </div>
             )}
 
@@ -400,31 +435,19 @@ export default function DashboardClient({ profile, initialArticles }: Props) {
 
             <div className="gen-footer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
               <span className="shortcut-hint" style={{ fontSize: 12, color: c.textLight }}>{d.shortcut}</span>
-              {isPlanExpired ? (
-                <Link href="/pricing" style={{
-                  display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none',
-                  background: 'linear-gradient(135deg,#dc2626,#ef4444)',
-                  color: '#fff', border: 'none', borderRadius: 13, padding: '14px 34px',
-                  fontSize: 15, fontWeight: 800, whiteSpace: 'nowrap',
-                  boxShadow: '0 4px 16px rgba(220,38,38,0.35)', letterSpacing: '0.01em',
-                }}>
-                  {d.planExpiredBtn}
-                </Link>
-              ) : (
-                <button onClick={handleGenerate} disabled={!topic.trim() || generating || isAtLimit} className="gen-btn" style={{
-                  background: !topic.trim() || generating || isAtLimit
-                    ? (isDark ? 'rgba(37,99,235,0.3)' : '#bfdbfe')
-                    : 'linear-gradient(135deg,#2563eb,#7c3aed)',
-                  color: !topic.trim() || generating || isAtLimit ? (isDark ? 'rgba(255,255,255,0.4)' : '#93c5fd') : '#fff',
-                  border: 'none', borderRadius: 13, padding: '14px 34px', fontSize: 15, fontWeight: 800,
-                  cursor: !topic.trim() || generating || isAtLimit ? 'not-allowed' : 'pointer',
-                  display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'inherit', whiteSpace: 'nowrap',
-                  boxShadow: !topic.trim() || generating || isAtLimit ? 'none' : '0 4px 16px rgba(99,102,241,0.35)',
-                  letterSpacing: '0.01em',
-                }}>
-                  {generating ? d.generating : d.generateBtn}
-                </button>
-              )}
+              <button onClick={handleGenerate} disabled={!topic.trim() || generating || isAtLimit} className="gen-btn" style={{
+                background: !topic.trim() || generating || isAtLimit
+                  ? (isDark ? 'rgba(37,99,235,0.3)' : '#bfdbfe')
+                  : 'linear-gradient(135deg,#2563eb,#7c3aed)',
+                color: !topic.trim() || generating || isAtLimit ? (isDark ? 'rgba(255,255,255,0.4)' : '#93c5fd') : '#fff',
+                border: 'none', borderRadius: 13, padding: '14px 34px', fontSize: 15, fontWeight: 800,
+                cursor: !topic.trim() || generating || isAtLimit ? 'not-allowed' : 'pointer',
+                display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'inherit', whiteSpace: 'nowrap',
+                boxShadow: !topic.trim() || generating || isAtLimit ? 'none' : '0 4px 16px rgba(99,102,241,0.35)',
+                letterSpacing: '0.01em',
+              }}>
+                {generating ? d.generating : d.generateBtn}
+              </button>
             </div>
 
             {/* Progress bar */}

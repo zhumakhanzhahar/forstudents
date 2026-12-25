@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { NextRequest, NextResponse } from 'next/server'
+import { createClient } from '@supabase/supabase-js'
 import { createServerSupabaseClient } from '@/lib/supabase'
 
 export async function DELETE(req: NextRequest) {
@@ -8,14 +9,16 @@ export async function DELETE(req: NextRequest) {
     const { data: { user }, error: authError } = await supabase.auth.getUser()
     if (authError || !user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-    // Delete user's articles
-    await supabase.from('articles').delete().eq('user_id', user.id)
+    const db = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    )
 
-    // Delete user's profile
-    await supabase.from('profiles').delete().eq('id', user.id)
+    await db.from('articles').delete().eq('user_id', user.id)
+    await db.from('profiles').delete().eq('id', user.id)
 
-    // Note: actual auth user deletion requires service_role key
-    // The user will be signed out by the client after this call
+    const { error: deleteAuthError } = await db.auth.admin.deleteUser(user.id)
+    if (deleteAuthError) throw deleteAuthError
 
     return NextResponse.json({ success: true })
   } catch (error: any) {

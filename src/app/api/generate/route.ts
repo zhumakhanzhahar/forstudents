@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { NextRequest, NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
+import { createClient } from '@supabase/supabase-js'
 import { ANTHROPIC_MODEL } from '@/lib/anthropic'
 import { createServerSupabaseClient } from '@/lib/supabase'
 import type { ArticleType, ArticleSection } from '@/types/database'
@@ -364,14 +365,16 @@ export async function POST(request: NextRequest) {
     // Auto-downgrade if paid plan expired
     if (profile.plan !== 'free' && profile.plan_expires_at) {
       if (new Date(profile.plan_expires_at) < new Date()) {
-        await supabase.from('profiles').update({ plan: 'free', plan_expires_at: null } as any).eq('id', user.id)
-        profile.plan = 'free'
+        return NextResponse.json({ error: 'PLAN_EXPIRED', needsUpgrade: true }, { status: 402 })
       }
     }
 
     const limit = PLAN_LIMITS[profile.plan as keyof typeof PLAN_LIMITS]
-    if (limit !== -1 && profile.articles_used_this_month >= limit) {
-      return NextResponse.json({ error: 'Лимит статей исчерпан', plan: profile.plan, limit, used: profile.articles_used_this_month }, { status: 429 })
+    const usedThisMonth = new Date(profile.articles_reset_at) <= new Date()
+      ? 0
+      : profile.articles_used_this_month
+    if (limit !== -1 && usedThisMonth >= limit) {
+      return NextResponse.json({ error: 'Лимит статей исчерпан', plan: profile.plan, limit, used: usedThisMonth }, { status: 429 })
     }
 
     const { topic, type, lang = 'ru', wordCount = 1500, citationStyle = 'gost', specialty = '' }: {
@@ -385,6 +388,9 @@ export async function POST(request: NextRequest) {
 
     if (!topic?.trim() || !type) {
       return NextResponse.json({ error: 'Topic and type are required' }, { status: 400 })
+    }
+    if (topic.length > 500) {
+      return NextResponse.json({ error: 'Topic too long (max 500 characters)' }, { status: 400 })
     }
 
     // Enforce per-plan word count limits
@@ -432,7 +438,11 @@ export async function POST(request: NextRequest) {
 
     const parsed = parseArticle(raw, topic, type)
 
-    const { data: article, error: insertError } = await supabase
+    const admin = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    )
+    const { data: article, error: insertError } = await admin
       .from('articles')
       .insert({ ...parsed, user_id: user.id } as any)
       .select()
@@ -440,11 +450,27 @@ export async function POST(request: NextRequest) {
 
     if (insertError) throw insertError
 
-    const newUsed = profile.articles_used_this_month + 1
-    await (supabase as any)
-      .from('profiles')
-      .update({ articles_used_this_month: newUsed })
-      .eq('id', user.id)
+    const { data: newUsed, error: quotaError } = await admin.rpc('consume_article_quota', {
+      p_user_id: user.id,
+    })
+
+    if (quotaError || newUsed === null) {
+      const { error: cleanupError } = await admin.from('articles').delete().eq('id', article.id)
+      if (cleanupError) console.error('[api/generate] Failed to remove uncharged article', cleanupError)
+      console.error('[api/generate] Failed to consume article quota', quotaError ?? 'Profile not found')
+      return NextResponse.json({ error: 'GENERATION_FAILED' }, { status: 500 })
+    }
+
+    if (newUsed < 0) {
+      const { error: cleanupError } = await admin.from('articles').delete().eq('id', article.id)
+      if (cleanupError) console.error('[api/generate] Failed to remove over-limit article', cleanupError)
+      return NextResponse.json({
+        error: 'Лимит статей исчерпан',
+        plan: profile.plan,
+        limit,
+        used: Math.abs(newUsed),
+      }, { status: 429 })
+    }
 
     // Send email notification when limit is nearly reached
     const limit2 = PLAN_LIMITS[profile.plan as keyof typeof PLAN_LIMITS]
@@ -467,8 +493,12 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json({ article })
-  } catch (error: any) {
-    console.error('Generate error:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+  } catch (error: unknown) {
+    console.error('[api/generate] Request failed', error)
+    const isProviderError = error instanceof Anthropic.APIError
+    return NextResponse.json(
+      { error: isProviderError ? 'AI_SERVICE_ERROR' : 'GENERATION_FAILED' },
+      { status: isProviderError ? 502 : 500 },
+    )
   }
 }

@@ -420,7 +420,12 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json({ error: 'Unknown action' }, { status: 400 })
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  } catch (error: unknown) {
+    console.error('[api/ai-tools] Request failed', error)
+    const isProviderError = error instanceof Anthropic.APIError
+    return NextResponse.json(
+      { error: isProviderError ? 'AI_SERVICE_ERROR' : 'AI_TOOL_FAILED' },
+      { status: isProviderError ? 502 : 500 },
+    )
   }
 }

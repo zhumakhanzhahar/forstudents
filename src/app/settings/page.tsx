@@ -147,14 +147,18 @@ export default function SettingsPage() {
   }
   const labelStyle = { display: 'block', fontSize: 12, fontWeight: 700, color: c.textMuted, marginBottom: 7, letterSpacing: '0.04em', textTransform: 'uppercase' as const }
   const cardStyle = { background: c.card, border: `1px solid ${c.border}`, borderRadius: 16, padding: '24px 28px', marginBottom: 16, boxShadow: `0 1px 4px ${c.shadow}` }
+  const cardCls = 'settings-card'
   const btnPrimary = { padding: '11px 22px', borderRadius: 10, background: 'linear-gradient(135deg,#2563eb,#7c3aed)', color: '#fff', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700, fontSize: 14, boxShadow: '0 3px 10px rgba(99,102,241,0.25)' }
 
   return (
     <main style={{ fontFamily: "'Segoe UI', Arial, sans-serif", background: c.bg, color: c.text, minHeight: '100vh' }}>
       <style>{`
-        @media (max-width: 500px) {
+        @media (max-width: 600px) {
           .settings-tabs { width: 100% !important; }
           .settings-tabs button { flex: 1 !important; font-size: 12px !important; padding: 7px 8px !important; }
+          .settings-card { padding: 16px !important; }
+          .settings-name-row { flex-direction: column !important; }
+          .settings-name-row input, .settings-name-row button { width: 100% !important; }
           .settings-delete-row { flex-direction: column !important; }
           .settings-delete-row input { width: 100% !important; }
           .settings-avatar-row { flex-direction: column !important; align-items: flex-start !important; }
@@ -186,7 +190,7 @@ export default function SettingsPage() {
 
         {activeSection === 'profile' && (
           <div>
-            <div style={cardStyle}>
+            <div className={cardCls} style={cardStyle}>
               <h2 style={{ fontSize: 15, fontWeight: 800, color: c.text, margin: '0 0 18px' }}>{s.avatar.title}</h2>
               <div className="settings-avatar-row" style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
                 <div style={{ width: 80, height: 80, borderRadius: '50%', overflow: 'hidden', flexShrink: 0, background: c.toggleBg, border: `2px solid ${c.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -208,11 +212,11 @@ export default function SettingsPage() {
               </div>
             </div>
 
-            <div style={cardStyle}>
+            <div className={cardCls} style={cardStyle}>
               <h2 style={{ fontSize: 15, fontWeight: 800, color: c.text, margin: '0 0 18px' }}>{s.name.title}</h2>
               <div style={{ marginBottom: 16 }}>
                 <label style={labelStyle}>{s.name.label}</label>
-                <div style={{ display: 'flex', gap: 10 }}>
+                <div className="settings-name-row" style={{ display: 'flex', gap: 10 }}>
                   <input value={name} onChange={e => setName(e.target.value)} placeholder={s.name.placeholder} style={{ ...inputStyle, flex: 1 }} />
                   <button onClick={saveName} disabled={savingName} style={{ ...btnPrimary, whiteSpace: 'nowrap' }}>
                     {savingName ? s.name.saving : nameSaved ? s.name.saved : s.name.save}
@@ -225,7 +229,7 @@ export default function SettingsPage() {
               </div>
             </div>
 
-            <div style={cardStyle}>
+            <div className={cardCls} style={cardStyle}>
               <h2 style={{ fontSize: 15, fontWeight: 800, color: c.text, margin: '0 0 18px' }}>{s.emailChange.title}</h2>
               <div style={{ marginBottom: 14 }}>
                 <label style={labelStyle}>{s.emailChange.label}</label>
@@ -242,7 +246,7 @@ export default function SettingsPage() {
 
         {activeSection === 'security' && (
           <div>
-            <div style={cardStyle}>
+            <div className={cardCls} style={cardStyle}>
               <h2 style={{ fontSize: 15, fontWeight: 800, color: c.text, margin: '0 0 18px' }}>{s.security.passTitle}</h2>
               <div style={{ marginBottom: 14 }}>
                 <label style={labelStyle}>{s.security.newPass}</label>
@@ -258,7 +262,7 @@ export default function SettingsPage() {
               </button>
             </div>
 
-            <div style={cardStyle}>
+            <div className={cardCls} style={cardStyle}>
               <h2 style={{ fontSize: 15, fontWeight: 800, color: c.text, margin: '0 0 8px' }}>{s.security.historyTitle}</h2>
               <p style={{ fontSize: 13, color: c.textMuted, margin: '0 0 16px' }}>{s.security.historyHint}</p>
               {loginHistory.length === 0 ? (
@@ -275,7 +279,7 @@ export default function SettingsPage() {
               )}
             </div>
 
-            <div style={cardStyle}>
+            <div className={cardCls} style={cardStyle}>
               <h2 style={{ fontSize: 15, fontWeight: 800, color: c.text, margin: '0 0 8px' }}>{s.security.signOutTitle}</h2>
               <p style={{ fontSize: 13, color: c.textMuted, margin: '0 0 16px' }}>{s.security.signOutHint}</p>
               <button onClick={signOutAll} style={{ padding: '11px 20px', borderRadius: 9, background: c.dangerLight, color: c.danger, border: `1px solid ${c.danger}`, cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700, fontSize: 14 }}>
@@ -287,7 +291,7 @@ export default function SettingsPage() {
 
         {activeSection === 'data' && (
           <div>
-            <div style={cardStyle}>
+            <div className={cardCls} style={cardStyle}>
               <h2 style={{ fontSize: 15, fontWeight: 800, color: c.text, margin: '0 0 8px' }}>{s.data.exportTitle}</h2>
               <p style={{ fontSize: 13, color: c.textMuted, margin: '0 0 16px' }}>{s.data.exportHint}</p>
               <button onClick={exportData} disabled={exporting} style={{ padding: '11px 20px', borderRadius: 9, background: c.card, color: c.text, border: `1px solid ${c.border}`, cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700, fontSize: 14 }}>
@@ -295,7 +299,7 @@ export default function SettingsPage() {
               </button>
             </div>
 
-            <div style={{ ...cardStyle, border: `1px solid ${c.danger}` }}>
+            <div className={cardCls} style={{ ...cardStyle, border: `1px solid ${c.danger}` }}>
               <h2 style={{ fontSize: 15, fontWeight: 800, color: c.danger, margin: '0 0 8px' }}>{s.data.deleteTitle}</h2>
               <p style={{ fontSize: 13, color: c.textMuted, margin: '0 0 16px' }}>{s.data.deleteHint}</p>
               {!showDeleteConfirm ? (

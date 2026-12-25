@@ -16,6 +16,8 @@ export interface Profile {
   stripe_customer_id: string | null
   stripe_subscription_id: string | null
   plan_expires_at: string | null
+  locale: string | null
+  used_promos: string[]
   created_at: string
   updated_at: string
 }
@@ -47,7 +49,7 @@ export interface Article {
 
 export const PLAN_LIMITS: Record<Plan, number> = {
   free: 1,
-  basic: 10,
+  basic: 30,
   student: 30,
   pro: -1, // безлимит
 }

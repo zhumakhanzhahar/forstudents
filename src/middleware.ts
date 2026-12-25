@@ -52,11 +52,17 @@ export async function middleware(request: NextRequest) {
     }
   )
 
-  const { data: { user } } = await supabase.auth.getUser()
+  let user = null
+  try {
+    const { data } = await supabase.auth.getUser()
+    user = data.user
+  } catch {
+    // Supabase unreachable — treat as unauthenticated
+  }
   const path = request.nextUrl.pathname
 
-  // Rate limit AI endpoints
-  if (path.startsWith('/api/generate') || path.startsWith('/api/ai-tools') || path.startsWith('/api/regenerate')) {
+  // Rate limit AI and promo endpoints
+  if (path.startsWith('/api/generate') || path.startsWith('/api/ai-tools') || path.startsWith('/api/regenerate') || path.startsWith('/api/promo')) {
     if (!checkRateLimit(request)) {
       return NextResponse.json({ error: 'Слишком много запросов. Подождите минуту.' }, { status: 429 })
     }

@@ -52,6 +52,7 @@ export async function POST(req: NextRequest) {
         stripe_customer_id: session.customer,
         stripe_subscription_id: session.subscription,
         articles_used_this_month: 0,
+        articles_reset_at: new Date().toISOString(),
         plan_expires_at: planExpiresAt,
       } as any).eq('id', userId)
     }
@@ -72,6 +73,7 @@ export async function POST(req: NextRequest) {
         } catch {}
         await db.from('profiles').update({
           articles_used_this_month: 0,
+          articles_reset_at: new Date().toISOString(),
           ...(planExpiresAt ? { plan_expires_at: planExpiresAt } : {}),
         } as any).eq('id', profile.id)
       }

@@ -8,10 +8,10 @@ import Link from 'next/link'
 type Notif = { id: string; type: 'warn' | 'error' | 'info'; msg: string; link?: string }
 
 const msgs = {
-  limitZero: { ru: 'Лимит исчерпан. Обновите тариф.', kz: 'Лимит таусылды.', en: 'Limit reached. Upgrade plan.', es: 'Límite alcanzado. Mejora el plan.', pt: 'Limite atingido. Melhore o plano.', ar: 'تم الوصول للحد. رقّ الخطة.' },
-  limitLow: (n: number) => ({ ru: `Осталось ${n} стат.`, kz: `${n} мақала қалды`, en: `${n} articles left`, es: `${n} artículos restantes`, pt: `${n} artigos restantes`, ar: `${n} مقالات متبقية` }),
-  tryPro: { ru: 'Попробуйте PRO — без лимитов', kz: 'PRO — шексіз мақалалар', en: 'Try PRO — unlimited articles', es: 'Prueba PRO — sin límites', pt: 'Experimente PRO — sem limites', ar: 'جرّب PRO — مقالات غير محدودة' },
-  noNotifs: { ru: 'Нет уведомлений', kz: 'Хабарлама жоқ', en: 'No notifications', es: 'Sin notificaciones', pt: 'Sem notificaciones', ar: 'لا توجد إشعارات' },
+  limitZero: { ru: 'Лимит исчерпан. Обновите тариф.', kz: 'Лимит таусылды.', en: 'Limit reached. Upgrade plan.', es: 'Límite alcanzado. Mejora el plan.', pt: 'Limite atingido. Melhore o plano.', ar: 'تم الوصول للحد. رقّ الخطة.', fr: 'Limite atteinte. Améliorez le plan.', de: 'Limit erreicht. Plan upgraden.' },
+  limitLow: (n: number) => ({ ru: `Осталось ${n} стат.`, kz: `${n} мақала қалды`, en: `${n} articles left`, es: `${n} artículos restantes`, pt: `${n} artigos restantes`, ar: `${n} مقالات متبقية`, fr: `${n} articles restants`, de: `${n} Artikel übrig` }),
+  tryPro: { ru: 'Попробуйте PRO — без лимитов', kz: 'PRO — шексіз мақалалар', en: 'Try PRO — unlimited articles', es: 'Prueba PRO — sin límites', pt: 'Experimente PRO — sem limites', ar: 'جرّب PRO — مقالات غير محدودة', fr: 'Essayez PRO — articles illimités', de: 'PRO testen — unbegrenzte Artikel' },
+  noNotifs: { ru: 'Нет уведомлений', kz: 'Хабарлама жоқ', en: 'No notifications', es: 'Sin notificaciones', pt: 'Sem notificações', ar: 'لا توجد إشعارات', fr: 'Aucune notification', de: 'Keine Benachrichtigungen' },
 }
 
 type MsgLocale = keyof typeof msgs.limitZero
@@ -201,12 +201,7 @@ export default function NotificationBell() {
             borderBottom: `1px solid ${c.border}`,
           }}>
             <span style={{ fontSize: 13, fontWeight: 700, color: c.text }}>
-              {locale === 'ru' ? 'Уведомления' :
-               locale === 'kz' ? 'Хабарламалар' :
-               locale === 'es' ? 'Notificaciones' :
-               locale === 'pt' ? 'Notificações' :
-               locale === 'ar' ? 'الإشعارات' :
-               'Notifications'}
+              {({ ru: 'Уведомления', kz: 'Хабарламалар', en: 'Notifications', es: 'Notificaciones', pt: 'Notificações', ar: 'الإشعارات', fr: 'Notifications', de: 'Benachrichtigungen' } as Record<string, string>)[locale] ?? 'Notifications'}
             </span>
             <button
               onClick={() => setOpen(false)}

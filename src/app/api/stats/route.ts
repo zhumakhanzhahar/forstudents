@@ -13,9 +13,14 @@ function supabaseAdmin() {
 export async function GET() {
   try {
     const db = supabaseAdmin()
-    const { count } = await db.from('articles').select('*', { count: 'exact', head: true })
+    const { count, error } = await db
+      .from('articles')
+      .select('*', { count: 'exact', head: true })
+      .eq('is_public', true)
+    if (error) throw error
     return NextResponse.json({ articles: count ?? 0 })
-  } catch {
-    return NextResponse.json({ articles: 0 })
+  } catch (error) {
+    console.error('[api/stats] Failed to load public article count', error)
+    return NextResponse.json({ error: 'STATS_UNAVAILABLE' }, { status: 503 })
   }
 }

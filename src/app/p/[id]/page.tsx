@@ -9,14 +9,14 @@ import { clean } from '@/app/articles/[id]/ArticleView'
 const SITE_URL = 'https://forstudents.online'
 
 const PUBLIC_LABELS: Record<string, { abstract: string; conclusion: string; refs: string; words: string; cta: string; ctaSub: string; ctaBtn: string; badge: string }> = {
-  ru: { abstract: 'Аннотация', conclusion: 'Заключение', refs: 'Список литературы', words: 'слов', cta: 'Нужна своя академическая статья?', ctaSub: 'ForStudents генерирует статьи на 8 языках за секунды.', ctaBtn: 'Попробовать бесплатно →', badge: 'Создано на ForStudents' },
-  kz: { abstract: 'Аңдатпа', conclusion: 'Қорытынды', refs: 'Пайдаланылған әдебиеттер', words: 'сөз', cta: 'Өзіңіздің академиялық мақалаңыз керек пе?', ctaSub: 'ForStudents 8 тілде секундтар ішінде мақала жасайды.', ctaBtn: 'Тегін байқап көру →', badge: 'ForStudents-та жасалды' },
-  en: { abstract: 'Abstract', conclusion: 'Conclusion', refs: 'References', words: 'words', cta: 'Need your own academic article?', ctaSub: 'ForStudents generates articles in 8 languages in seconds.', ctaBtn: 'Try for free →', badge: 'Created on ForStudents' },
-  es: { abstract: 'Resumen', conclusion: 'Conclusión', refs: 'Referencias', words: 'palabras', cta: '¿Necesitas tu propio artículo académico?', ctaSub: 'ForStudents genera artículos en 8 idiomas en segundos.', ctaBtn: 'Prueba gratis →', badge: 'Creado en ForStudents' },
-  pt: { abstract: 'Resumo', conclusion: 'Conclusão', refs: 'Referências', words: 'palavras', cta: 'Precisa do seu próprio artigo acadêmico?', ctaSub: 'O ForStudents gera artigos em 8 idiomas em segundos.', ctaBtn: 'Experimentar grátis →', badge: 'Criado no ForStudents' },
-  ar: { abstract: 'ملخص', conclusion: 'خاتمة', refs: 'المراجع', words: 'كلمة', cta: 'هل تحتاج إلى مقالتك الأكاديمية الخاصة؟', ctaSub: 'يولّد ForStudents مقالات بـ 8 لغات في ثوانٍ.', ctaBtn: 'جرّب مجاناً ←', badge: 'تم الإنشاء على ForStudents' },
-  fr: { abstract: 'Résumé', conclusion: 'Conclusion', refs: 'Bibliographie', words: 'mots', cta: 'Besoin de votre propre article académique ?', ctaSub: 'ForStudents génère des articles en 8 langues en quelques secondes.', ctaBtn: 'Essayer gratuitement →', badge: 'Créé sur ForStudents' },
-  de: { abstract: 'Zusammenfassung', conclusion: 'Schlussfolgerung', refs: 'Literaturverzeichnis', words: 'Wörter', cta: 'Benötigen Sie einen eigenen akademischen Artikel?', ctaSub: 'ForStudents generiert Artikel in 8 Sprachen in Sekunden.', ctaBtn: 'Kostenlos ausprobieren →', badge: 'Erstellt auf ForStudents' },
+  ru: { abstract: 'Аннотация', conclusion: 'Заключение', refs: 'Список литературы', words: 'слов', cta: 'Нужна своя академическая статья?', ctaSub: 'Создавайте и редактируйте черновики на 8 языках с помощью ИИ. Проверяйте факты и источники.', ctaBtn: 'Попробовать бесплатно →', badge: 'Создано на ForStudents' },
+  kz: { abstract: 'Аңдатпа', conclusion: 'Қорытынды', refs: 'Пайдаланылған әдебиеттер', words: 'сөз', cta: 'Өзіңіздің академиялық мақалаңыз керек пе?', ctaSub: 'ЖИ көмегімен 8 тілде мәтін нобайларын жасап, өңдеңіз. Фактілер мен дереккөздерді тексеріңіз.', ctaBtn: 'Тегін байқап көру →', badge: 'ForStudents-та жасалды' },
+  en: { abstract: 'Abstract', conclusion: 'Conclusion', refs: 'References', words: 'words', cta: 'Need your own academic article?', ctaSub: 'Create and revise drafts in 8 languages with AI. Verify facts and sources before use.', ctaBtn: 'Try for free →', badge: 'Created on ForStudents' },
+  es: { abstract: 'Resumen', conclusion: 'Conclusión', refs: 'Referencias', words: 'palabras', cta: '¿Necesitas tu propio artículo académico?', ctaSub: 'Crea y revisa borradores en 8 idiomas con IA. Verifica los datos y las fuentes.', ctaBtn: 'Prueba gratis →', badge: 'Creado en ForStudents' },
+  pt: { abstract: 'Resumo', conclusion: 'Conclusão', refs: 'Referências', words: 'palavras', cta: 'Precisa do seu próprio artigo acadêmico?', ctaSub: 'Crie e revise rascunhos em 8 idiomas com IA. Verifique os fatos e as fontes.', ctaBtn: 'Experimentar grátis →', badge: 'Criado no ForStudents' },
+  ar: { abstract: 'ملخص', conclusion: 'خاتمة', refs: 'المراجع', words: 'كلمة', cta: 'هل تحتاج إلى مقالتك الأكاديمية الخاصة؟', ctaSub: 'أنشئ مسودات وراجعها بثماني لغات بمساعدة الذكاء الاصطناعي. تحقّق من الحقائق والمصادر.', ctaBtn: 'جرّب مجاناً ←', badge: 'تم الإنشاء على ForStudents' },
+  fr: { abstract: 'Résumé', conclusion: 'Conclusion', refs: 'Bibliographie', words: 'mots', cta: 'Besoin de votre propre article académique ?', ctaSub: 'Créez et révisez des brouillons en 8 langues avec l’IA. Vérifiez les faits et les sources.', ctaBtn: 'Essayer gratuitement →', badge: 'Créé sur ForStudents' },
+  de: { abstract: 'Zusammenfassung', conclusion: 'Schlussfolgerung', refs: 'Literaturverzeichnis', words: 'Wörter', cta: 'Benötigen Sie einen eigenen akademischen Artikel?', ctaSub: 'Erstellen und überarbeiten Sie Entwürfe in 8 Sprachen mit KI. Prüfen Sie Fakten und Quellen.', ctaBtn: 'Kostenlos ausprobieren →', badge: 'Erstellt auf ForStudents' },
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -82,10 +82,19 @@ export default async function PublicArticlePage({ params }: { params: Promise<{ 
   const articleUrl = `${SITE_URL}/p/${a.id}`
   const isRtl = articleLang === 'ar'
 
+  const LOCALE_MAP: Record<string, string> = { ru: 'ru-RU', kz: 'kk-KZ', en: 'en-US', es: 'es-ES', pt: 'pt-BR', ar: 'ar-SA', fr: 'fr-FR', de: 'de-DE' }
+  const dateLocale = LOCALE_MAP[articleLang] ?? 'ru-RU'
+
   return (
     <main dir={isRtl ? 'rtl' : 'ltr'} style={{ background: '#f9fafb', minHeight: '100vh', color: '#111', fontFamily: "'Segoe UI', Arial, sans-serif" }}>
+      <style>{`
+        @media (max-width: 600px) {
+          .pub-share-btns { display: none !important; }
+          .pub-nav-inner { height: 52px !important; }
+        }
+      `}</style>
       <nav style={{ background: '#fff', borderBottom: '1px solid #eee', position: 'sticky', top: 0, zIndex: 10 }}>
-        <div style={{ maxWidth: 780, margin: '0 auto', padding: '0 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 56 }}>
+        <div className="pub-nav-inner" style={{ maxWidth: 780, margin: '0 auto', padding: '0 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 56 }}>
           <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 6, textDecoration: 'none' }}>
             <div style={{ width: 26, height: 26, background: '#2563eb', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <span style={{ color: '#fff', fontWeight: 900, fontSize: 13 }}>F</span>
@@ -93,13 +102,13 @@ export default async function PublicArticlePage({ params }: { params: Promise<{ 
             <span style={{ fontWeight: 800, fontSize: 15, color: '#111' }}>ForStudents</span>
           </Link>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-            <a
+            <a className="pub-share-btns"
               href={`https://wa.me/?text=${encodeURIComponent(`${a.title} — ForStudents: ${articleUrl}`)}`}
               target="_blank" rel="noopener noreferrer"
               style={{ padding: '6px 12px', borderRadius: 8, background: '#25D366', color: '#fff', textDecoration: 'none', fontSize: 12, fontWeight: 700 }}>
               WhatsApp
             </a>
-            <a
+            <a className="pub-share-btns"
               href={`https://t.me/share/url?url=${encodeURIComponent(articleUrl)}&text=${encodeURIComponent(a.title)}`}
               target="_blank" rel="noopener noreferrer"
               style={{ padding: '6px 12px', borderRadius: 8, background: '#0088cc', color: '#fff', textDecoration: 'none', fontSize: 12, fontWeight: 700 }}>
@@ -119,7 +128,7 @@ export default async function PublicArticlePage({ params }: { params: Promise<{ 
               {ARTICLE_TYPE_LABELS[a.type]}
             </span>
             <span style={{ fontSize: 12, color: '#94a3b8' }}>
-              {new Date(a.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}
+              {new Date(a.created_at).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long', year: 'numeric' })}
             </span>
             <span style={{ fontSize: 12, color: '#94a3b8' }}>· {a.word_count} {L.words}</span>
           </div>

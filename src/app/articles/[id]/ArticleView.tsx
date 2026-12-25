@@ -41,7 +41,18 @@ const DOCX_LABELS: Record<string, { abstract: string; conclusion: string; refs: 
   de: { abstract: 'Zusammenfassung', conclusion: 'Schlussfolgerung', refs: 'Literaturverzeichnis' },
 }
 
-function downloadLatex(article: Article) {
+const SHARE_TEXTS: Record<string, { check: string; created: string }> = {
+  ru: { check: 'Посмотри мою статью', created: 'создано на ForStudents' },
+  kz: { check: 'Мақалама қара', created: 'ForStudents-та жасалды' },
+  en: { check: 'Check out my article', created: 'created on ForStudents' },
+  es: { check: 'Mira mi artículo', created: 'creado en ForStudents' },
+  pt: { check: 'Confira meu artigo', created: 'criado no ForStudents' },
+  ar: { check: 'اطلع على مقالتي', created: 'تم إنشاؤه على ForStudents' },
+  fr: { check: 'Regarde mon article', created: 'créé sur ForStudents' },
+  de: { check: 'Schau dir meinen Artikel an', created: 'erstellt auf ForStudents' },
+}
+
+function downloadLatex(article: Article, lang = 'ru') {
   const lines = [
     '\\documentclass[12pt,a4paper]{article}',
     '\\usepackage[utf8]{inputenc}',
@@ -70,7 +81,7 @@ function downloadLatex(article: Article) {
     })
   }
   if (article.conclusion) {
-    lines.push('\\section{Заключение}')
+    lines.push(`\\section{${DOCX_LABELS[lang]?.conclusion ?? 'Заключение'}}`)
     clean(article.conclusion).split('\n\n').forEach(p => { if (p.trim()) lines.push(p.replace(/[&%$#_{}~^\\]/g, (c) => '\\' + c), '') })
   }
   if (article.refs?.length) {
@@ -170,6 +181,7 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
   const [linkCopied, setLinkCopied] = useState(false)
   const [downloading, setDownloading] = useState(false)
   const [downloadError, setDownloadError] = useState('')
+  const [aiError, setAiError] = useState(false)
 
   // AI tools
   const [aiProcessing, setAiProcessing] = useState<string | null>(null) // e.g. '2-expand'
@@ -204,6 +216,18 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
     article.abstract ? wordCount(clean(article.abstract)) : 0,
   ].reduce((a, b) => a + b, 0)
   const a4Pages = Math.ceil(totalWordsAll / 300) || 1
+
+  // Live word count that updates in real-time while editing a section
+  const liveWords = editingSection !== null
+    ? [
+        ...(article.content ?? []).map((s, idx) =>
+          idx === editingSection ? wordCount(editContent) : wordCount(clean(s.content))
+        ),
+        article.conclusion ? wordCount(clean(article.conclusion)) : 0,
+        article.abstract ? wordCount(clean(article.abstract)) : 0,
+      ].reduce((a, b) => a + b, 0)
+    : totalWordsAll
+  const livePages = Math.ceil(liveWords / 300) || 1
 
   // New AI tool result state
   const [aiResultModal, setAiResultModal] = useState<{ title: string; content: string } | null>(null)
@@ -255,6 +279,7 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
   }, [editingSection, editHeading, editContent, article])
 
   const regenerateSection = async (i: number) => {
+    setAiError(false)
     setRegenerating(i)
     try {
       const res = await fetch('/api/regenerate', {
@@ -264,7 +289,9 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
       if (res.ok) {
         const data = await res.json()
         setArticle(prev => ({ ...prev, content: prev.content.map((s, idx) => idx === i ? { heading: data.heading, content: data.content } : s) }))
-      }
+      } else setAiError(true)
+    } catch {
+      setAiError(true)
     } finally {
       setRegenerating(null)
     }
@@ -288,7 +315,9 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
 
   const shareToWhatsApp = () => {
     const url = `${window.location.origin}/p/${article.id}`
-    const text = `Посмотри мою статью "${article.title}" — создано на ForStudents: ${url}`
+    const articleLang = (article as any).lang || 'ru'
+    const s = SHARE_TEXTS[articleLang] ?? SHARE_TEXTS.ru
+    const text = `${s.check} "${article.title}" — ${s.created}: ${url}`
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
   }
   const shareToTelegram = () => {
@@ -299,15 +328,23 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
   const runImprove = async () => {
     if (!improveDraft.trim()) return
     setAiToolLoading('improve')
-    const res = await fetch('/api/ai-tools', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'improve', content: improveDraft, lang: (article as any).lang || 'ru' }),
-    })
-    if (res.ok) {
+    setAiError(false)
+    try {
+      const res = await fetch('/api/ai-tools', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'improve', content: improveDraft, lang: (article as any).lang || 'ru' }),
+      })
+      if (!res.ok) {
+        setAiError(true)
+        return
+      }
       const data = await res.json()
       setImproveResult(data.content || '')
+    } catch {
+      setAiError(true)
+    } finally {
+      setAiToolLoading(null)
     }
-    setAiToolLoading(null)
   }
 
   const applyImproveToSection = async () => {
@@ -325,6 +362,7 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
 
   const humanizeAll = async () => {
     if (humanizingAll) return
+    setAiError(false)
     setHumanizingAll(true)
     for (let i = 0; i < article.content.length; i++) {
       const key = `${i}-humanize`
@@ -339,8 +377,10 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
           if (data.content) {
             setArticle(prev => ({ ...prev, content: prev.content.map((s, idx) => idx === i ? { heading: s.heading, content: data.content } : s) }))
           }
-        }
-      } catch {}
+        } else setAiError(true)
+      } catch {
+        setAiError(true)
+      }
     }
     setAiProcessing(null)
     setHumanizingAll(false)
@@ -348,6 +388,7 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
 
   const aiSectionAction = async (i: number, action: 'expand' | 'shorten' | 'academic' | 'simpler' | 'addstats' | 'humanize') => {
     const key = `${i}-${action}`
+    setAiError(false)
     setAiProcessing(key)
     try {
       const res = await fetch('/api/ai-tools', {
@@ -359,7 +400,9 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
         if (data.content) {
           setArticle(prev => ({ ...prev, content: prev.content.map((s, idx) => idx === i ? { heading: s.heading, content: data.content } : s) }))
         }
-      }
+      } else setAiError(true)
+    } catch {
+      setAiError(true)
     } finally {
       setAiProcessing(null)
     }
@@ -440,6 +483,7 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
   }
 
   const runAiTool = async (tool: string) => {
+    setAiError(false)
     setAiToolLoading(tool)
     try {
       const allText = [
@@ -451,6 +495,10 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: tool, articleId: article.id, content: allText, topic: article.topic, lang: (article as any).lang || 'ru' }),
       })
+      if (!res.ok) {
+        setAiError(true)
+        return
+      }
       if (res.ok) {
         const data = await res.json()
         if (tool === 'abstract' && data.abstract) setArticle(prev => ({ ...prev, abstract: data.abstract }))
@@ -465,6 +513,8 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
         if (tool === 'qa' && data.qa) setAiResultModal({ title: v.aiResultQA, content: data.qa })
         if (tool === 'plan' && data.plan) setAiResultModal({ title: v.aiResultPlan, content: data.plan })
       }
+    } catch {
+      setAiError(true)
     } finally {
       setAiToolLoading(null)
     }
@@ -476,15 +526,23 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
     setChatHistory(prev => [...prev, userMsg])
     setChatInput('')
     setChatLoading(true)
-    const res = await fetch('/api/ai-tools', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'chat', topic: article.topic, message: chatInput, chatHistory, lang: (article as any).lang || 'ru' }),
-    })
-    if (res.ok) {
+    setAiError(false)
+    try {
+      const res = await fetch('/api/ai-tools', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'chat', topic: article.topic, message: chatInput, chatHistory, lang: (article as any).lang || 'ru' }),
+      })
+      if (!res.ok) {
+        setAiError(true)
+        return
+      }
       const data = await res.json()
       setChatHistory(prev => [...prev, { role: 'assistant', content: data.answer }])
+    } catch {
+      setAiError(true)
+    } finally {
+      setChatLoading(false)
     }
-    setChatLoading(false)
   }
 
   const c = theme
@@ -531,12 +589,13 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
           </Link>
           <div className="no-print" style={{ display: 'flex', gap: 5, alignItems: 'center', flexWrap: 'wrap' }}>
             <span className="article-nav-lang"><LanguageSwitcher /></span>
+            <span className="mobile-lang"><LanguageSwitcher compact /></span>
             <button onClick={toggleDark} title={isDark ? 'Light mode' : 'Dark mode'} className="article-nav-dark" style={{ ...btnBase, fontSize: 15, padding: '5px 10px' }}>
               {isDark ? '☀️' : '🌙'}
             </button>
             <button onClick={copyAll} className="article-nav-copy" style={btnBase}>{copied ? v.copied : v.copy}</button>
             <button onClick={handleDownloadDocx} disabled={downloading} className="article-nav-word" style={btnBase}>{downloading ? '...' : v.wordDoc}</button>
-            <button onClick={() => downloadLatex(article)} className="article-nav-latex" style={btnBase}>{v.exportLatex}</button>
+            <button onClick={() => downloadLatex(article, (article as any).lang || 'ru')} className="article-nav-latex" style={btnBase}>{v.exportLatex}</button>
             <button onClick={() => setShowExportModal(true)} className="article-nav-options" style={btnBase} title={v.exportOptions}>⚙️</button>
             <button onClick={handleDownloadPDF} disabled={downloading} className="article-nav-pdf" style={btnPrimary}>{downloading ? '⏳' : v.pdf}</button>
             <button onClick={() => setIsFullscreen(f => !f)} className="article-nav-fullscreen" style={btnBase} title={isFullscreen ? v.exitFullscreen : v.fullscreen}>
@@ -549,6 +608,11 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
             {downloadError}
           </div>
         )}
+        {aiError && (
+          <div role="alert" style={{ background: '#fee2e2', color: '#b91c1c', fontSize: 13, padding: '8px 24px', textAlign: 'center' }}>
+            {t.dashboard.generationError}
+          </div>
+        )}
       </nav>
 
       <article className="article-body" style={{ maxWidth: 800, margin: '0 auto', padding: '2.5rem 1.5rem 5rem' }}>
@@ -559,8 +623,11 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
               {ARTICLE_TYPE_LABELS[article.type]}
             </span>
             <span style={{ fontSize: 12, color: c.textLight }}>{new Date(article.created_at).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long', year: 'numeric' })}</span>
-            <span style={{ fontSize: 12, color: c.textLight }}>· {article.word_count} {v.words}</span>
-            <span style={{ fontSize: 12, color: c.textLight }}>· ~{a4Pages} {v.a4Pages}</span>
+            <span style={{ fontSize: 12, color: editingSection !== null ? c.primary : c.textLight, fontWeight: editingSection !== null ? 700 : 400, transition: 'color 0.2s' }}>
+              · {liveWords} {v.words}
+              {editingSection !== null && <span style={{ marginLeft: 5, fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: c.success, background: isDark ? 'rgba(34,197,94,0.15)' : '#dcfce7', padding: '1px 6px', borderRadius: 10 }}>live</span>}
+            </span>
+            <span style={{ fontSize: 12, color: c.textLight }}>· ~{livePages} {v.a4Pages}</span>
           </div>
           <h1 style={{ fontSize: 'clamp(20px, 3vw, 32px)', fontWeight: 900, lineHeight: 1.25, color: c.text, margin: '0 0 12px', letterSpacing: '-0.5px' }}>
             {article.title}
@@ -615,14 +682,14 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
             <button
               onClick={isPremium ? () => { setImproveOpen(true); setImproveSectionIdx(null) } : undefined}
               disabled={!isPremium || aiToolLoading !== null}
-              title={isPremium ? undefined : (locale === 'ru' ? 'Требуется тариф Student или Pro' : locale === 'kz' ? 'Student немесе Pro тарифі қажет' : 'Requires Student or Pro plan')}
+              title={isPremium ? undefined : (({ ru: 'Требуется тариф Student или Pro', kz: 'Student немесе Pro тарифі қажет', en: 'Requires Student or Pro plan', es: 'Se requiere plan Student o Pro', pt: 'Requer plano Student ou Pro', ar: 'يتطلب خطة Student أو Pro', fr: 'Nécessite un plan Student ou Pro', de: 'Student- oder Pro-Plan erforderlich' } as Record<string, string>)[locale] ?? 'Requires Student or Pro plan')}
               style={{ ...btnBase, fontSize: 12, background: c.primaryLight || c.toggleBg, color: isPremium ? c.primaryText : c.textMuted, cursor: isPremium ? 'pointer' : 'not-allowed', opacity: isPremium ? 1 : 0.55 }}>
               {isPremium ? v.improveToolBtn : `🔒 ${v.improveToolBtn}`}
             </button>
             <button
               onClick={isPremium ? humanizeAll : undefined}
               disabled={!isPremium || aiToolLoading !== null || humanizingAll}
-              title={isPremium ? v.humanizeTooltip : (locale === 'ru' ? 'Требуется тариф Student или Pro' : locale === 'kz' ? 'Student немесе Pro тарифі қажет' : 'Requires Student or Pro plan')}
+              title={isPremium ? v.humanizeTooltip : (({ ru: 'Требуется тариф Student или Pro', kz: 'Student немесе Pro тарифі қажет', en: 'Requires Student or Pro plan', es: 'Se requiere plan Student o Pro', pt: 'Requer plano Student ou Pro', ar: 'يتطلب خطة Student أو Pro', fr: 'Nécessite un plan Student ou Pro', de: 'Student- oder Pro-Plan erforderlich' } as Record<string, string>)[locale] ?? 'Requires Student or Pro plan')}
               style={{ ...btnBase, fontSize: 12, background: !isPremium ? c.toggleBg : humanizingAll ? c.toggleBg : 'linear-gradient(135deg,#7c3aed,#2563eb)', color: !isPremium ? c.textMuted : humanizingAll ? c.textMuted : '#fff', border: 'none', cursor: isPremium ? 'pointer' : 'not-allowed', opacity: !isPremium ? 0.55 : (aiToolLoading !== null && !humanizingAll) ? 0.5 : 1 }}>
               {!isPremium ? `🔒 ${v.humanizeToolBtn}` : humanizingAll ? (`${v.humanizeLoadingPrefix} ` + (article.content.findIndex((_, i) => aiProcessing === (i + '-humanize')) + 1) + '/' + article.content.length) : v.humanizeToolBtn}
             </button>
@@ -935,7 +1002,7 @@ export default function ArticleView({ article: initialArticle, userPlan = 'free'
               <button onClick={() => { setShowExportModal(false); handleDownloadPDF() }} disabled={downloading} style={{ ...btnBase, padding: '11px', fontSize: 14, fontWeight: 700, background: '#eff6ff', color: '#2563eb', border: 'none' }}>
                 {downloading ? '⏳ Генерация...' : `${v.exportDownload} .pdf`}
               </button>
-              <button onClick={() => { downloadLatex(article); setShowExportModal(false) }} style={{ ...btnBase, padding: '11px', fontSize: 14, fontWeight: 700 }}>
+              <button onClick={() => { downloadLatex(article, (article as any).lang || 'ru'); setShowExportModal(false) }} style={{ ...btnBase, padding: '11px', fontSize: 14, fontWeight: 700 }}>
                 {v.exportDownload} .tex (LaTeX)
               </button>
             </div>

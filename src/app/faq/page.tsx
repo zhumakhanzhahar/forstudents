@@ -398,15 +398,28 @@ export default function FaqPage() {
   const p = faqT[locale] ?? faqT.ru
   const isRtl = locale === 'ar'
   const [loggedIn, setLoggedIn] = useState(false)
+  const [authLoading, setAuthLoading] = useState(true)
   const [scrolled, setScrolled] = useState(false)
+  const [showScrollTop, setShowScrollTop] = useState(false)
   const [openItems, setOpenItems] = useState<Record<string, boolean>>({})
 
   useEffect(() => {
     const supabase = createClient()
-    supabase.auth.getSession().then(({ data }) => setLoggedIn(!!data.session))
-    const onScroll = () => setScrolled(window.scrollY > 30)
+    supabase.auth.getSession().then(({ data }) => {
+      setLoggedIn(!!data.session)
+      setAuthLoading(false)
+    })
+    const onScroll = () => {
+      setScrolled(window.scrollY > 30)
+      setShowScrollTop(window.scrollY > 400)
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const obs = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible') }),
+      { threshold: 0.1 }
+    )
+    document.querySelectorAll('.g-reveal').forEach(el => obs.observe(el))
+    return () => { window.removeEventListener('scroll', onScroll); obs.disconnect() }
   }, [])
 
   const toggleItem = (key: string) => {
@@ -420,11 +433,15 @@ export default function FaqPage() {
         .nav-transparent { background: linear-gradient(140deg, #0f172a 0%, #1e1b4b 100%) !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; }
         .faq-item { transition: all 0.2s ease; }
         .faq-item:hover { background: #f8fafc !important; }
+        .scroll-top-btn { position:fixed; bottom:32px; right:32px; width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#2563eb,#7c3aed); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(99,102,241,0.45); transition:opacity 0.3s ease,transform 0.3s ease; z-index:999; }
+        .scroll-top-btn:hover { transform:translateY(-3px) scale(1.08); }
+        .scroll-top-btn svg { width:20px; height:20px; fill:none; stroke:#fff; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
         @media (max-width: 600px) {
           .faq-nav-links { display: none !important; }
           .faq-nav { padding: 0 16px !important; }
           .faq-hero { padding: 60px 20px 40px !important; }
           .faq-content { padding: 0 16px 60px !important; }
+          .faq-footer { padding: 20px 16px !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
         }
       `}</style>
 
@@ -444,31 +461,40 @@ export default function FaqPage() {
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
           <span className="pub-nav-extras"><LanguageSwitcher /></span>
-          {!loggedIn && (
+          <span className="mobile-lang"><LanguageSwitcher compact /></span>
+          {!authLoading && !loggedIn && (
             <Link className="faq-nav-links" href="/auth" style={{ fontSize: 14, fontWeight: 600, color: scrolled ? '#475569' : 'rgba(255,255,255,0.85)', textDecoration: 'none', padding: '8px 16px', borderRadius: 8, border: scrolled ? '1px solid #e2e8f0' : '1px solid rgba(255,255,255,0.25)' }}>
               {p.nav.login}
             </Link>
           )}
-          <Link href={loggedIn ? '/dashboard' : '/auth'} className="pub-nav-cta"
-            style={{ padding: '9px 18px', borderRadius: 9, background: 'linear-gradient(135deg,#2563eb,#7c3aed)', color: '#fff', fontWeight: 700, textDecoration: 'none', fontSize: 14, whiteSpace: 'nowrap', boxShadow: '0 2px 8px rgba(99,102,241,0.35)' }}>
-            {loggedIn ? `→ ${p.nav.dashboard}` : p.nav.start}
-          </Link>
+          {authLoading ? (
+            <div style={{ width: 120, height: 34, borderRadius: 9, background: 'rgba(99,102,241,0.2)' }} />
+          ) : (
+            <Link href={loggedIn ? '/dashboard' : '/auth'} className="pub-nav-cta"
+              style={{ padding: '9px 18px', borderRadius: 9, background: 'linear-gradient(135deg,#2563eb,#7c3aed)', color: '#fff', fontWeight: 700, textDecoration: 'none', fontSize: 14, whiteSpace: 'nowrap', boxShadow: '0 2px 8px rgba(99,102,241,0.35)' }}>
+              {loggedIn ? `→ ${p.nav.dashboard}` : p.nav.start}
+            </Link>
+          )}
         </div>
       </nav>
 
       {/* HERO */}
       <section className="faq-hero" style={{ background: 'linear-gradient(140deg, #0f172a 0%, #1e1b4b 50%, #1d4ed8 100%)', padding: '80px 60px 70px', textAlign: 'center' }}>
-        <div style={{ display: 'inline-block', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 100, padding: '5px 16px', fontSize: 12, color: 'rgba(255,255,255,0.9)', marginBottom: 20, fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+        <div className="g-fade-down" style={{ display: 'inline-block', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 100, padding: '5px 16px', fontSize: 12, color: 'rgba(255,255,255,0.9)', marginBottom: 20, fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
           {p.badge}
         </div>
-        <h1 style={{ fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 900, color: '#fff', letterSpacing: '-2px', margin: '0 0 16px' }}>{p.title}</h1>
-        <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)', margin: 0 }}>{p.subtitle}</p>
+        <h1 style={{ fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 900, color: '#fff', letterSpacing: '-2px', margin: '0 0 16px' }}>
+          {p.title.split(' ').map((w, i) => (
+            <span key={i} className="g-word" style={{ animationDelay: `${0.05 + i * 0.08}s` }}>{w}</span>
+          ))}
+        </h1>
+        <p className="g-fade-up" style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)', margin: 0, animationDelay: '0.35s' }}>{p.subtitle}</p>
       </section>
 
       {/* FAQ CONTENT */}
       <section className="faq-content" style={{ maxWidth: 780, margin: '0 auto', padding: '60px 24px 80px' }}>
         {p.categories.map((cat, ci) => (
-          <div key={ci} style={{ marginBottom: 48 }}>
+          <div key={ci} className="g-reveal" style={{ marginBottom: 48, transitionDelay: `${ci * 0.1}s` }}>
             <h2 style={{ fontSize: 20, fontWeight: 900, color: '#0f172a', marginBottom: 16, paddingBottom: 12, borderBottom: '2px solid #e2e8f0' }}>{cat.title}</h2>
             <div style={{ background: '#fff', borderRadius: 16, border: '1px solid #e2e8f0', overflow: 'hidden', boxShadow: '0 1px 6px rgba(0,0,0,0.05)' }}>
               {cat.items.map((item, ii) => {
@@ -508,7 +534,7 @@ export default function FaqPage() {
       </section>
 
       {/* FOOTER */}
-      <footer style={{ borderTop: '1px solid #e2e8f0', padding: '28px 60px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, background: '#fff', fontSize: 13 }}>
+      <footer className="faq-footer" style={{ borderTop: '1px solid #e2e8f0', padding: '28px 48px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, background: '#fff', fontSize: 13 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <div style={{ width: 28, height: 28, background: 'linear-gradient(135deg, #2563eb, #7c3aed)', borderRadius: 7, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <span style={{ color: '#fff', fontWeight: 900, fontSize: 13 }}>F</span>
@@ -518,9 +544,16 @@ export default function FaqPage() {
         <p style={{ color: '#94a3b8', margin: 0 }}>{p.footerCopy}</p>
         <div style={{ display: 'flex', gap: 20 }}>
           <Link href="/pricing" style={{ color: '#64748b', textDecoration: 'none' }}>{p.nav.pricing}</Link>
+          <Link href="/oferta" style={{ color: '#64748b', textDecoration: 'none' }}>Оферта</Link>
           <Link href="/auth" style={{ color: '#64748b', textDecoration: 'none' }}>{p.nav.login}</Link>
         </div>
       </footer>
+
+      <button className="scroll-top-btn" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        style={{ opacity: showScrollTop ? 1 : 0, pointerEvents: showScrollTop ? 'auto' : 'none', transform: showScrollTop ? 'translateY(0)' : 'translateY(12px)' }}
+        aria-label="Scroll to top">
+        <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15" /></svg>
+      </button>
     </main>
   )
 }

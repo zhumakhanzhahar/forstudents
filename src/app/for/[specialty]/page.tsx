@@ -22,21 +22,21 @@ const SPECIALTIES: Record<string, Specialty> = {
     icon: '🏥', color: '#ef4444',
     ru: {
       name: 'Медицина', badge: 'Для студентов-медиков',
-      hero1: 'Медицинские статьи и СРС', hero2: 'по медицине — за 2 минуты',
+      hero1: 'Медицинские статьи и СРС', hero2: 'черновики по медицине с ИИ',
       desc: 'Генерируй учебные работы по медицине, фармакологии, анатомии и клиническим дисциплинам. Правильная терминология, список литературы — всё включено.',
       topics: ['Патогенез сахарного диабета II типа', 'Современные методы лечения гипертонической болезни', 'Роль иммунной системы в онкологии', 'Антибиотикорезистентность: причины и пути решения', 'Основы доказательной медицины', 'Профилактика сердечно-сосудистых заболеваний'],
       cta: 'Написать медицинскую статью →', step2: 'Медицина, фармакология, анатомия и др.',
     },
     kz: {
       name: 'Медицина', badge: 'Медицина студенттеріне',
-      hero1: 'Медициналық мақалалар мен СӨЖ', hero2: 'медицина бойынша — 2 минутта',
+      hero1: 'Медициналық мақалалар мен СӨЖ', hero2: 'медицина бойынша ЖИ нобайлары',
       desc: 'Медицина, фармакология, анатомия және клиникалық пәндер бойынша оқу жұмыстарын жаса. Дұрыс терминология мен әдебиет тізімі — бәрі кіреді.',
       topics: ['II типті қант диабетінің патогенезі', 'Гипертониялық ауруды емдеудің заманауи әдістері', 'Иммундық жүйенің онкологиядағы рөлі', 'Антибиотикке төзімділік: себептері мен шешімдері', 'Дәлелді медицинаның негіздері', 'Жүрек-қантамыр аурулардың алдын алу'],
       cta: 'Медициналық мақала жазу →', step2: 'Медицина, фармакология, анатомия және т.б.',
     },
     en: {
       name: 'Medicine', badge: 'For medical students',
-      hero1: 'Medical papers and essays', hero2: 'written in 2 minutes',
+      hero1: 'Medical papers and essays', hero2: 'AI-assisted drafts for your field',
       desc: 'Generate academic papers on medicine, pharmacology, anatomy and clinical disciplines. Correct terminology, bibliography — all included.',
       topics: ['Pathogenesis of Type II Diabetes Mellitus', 'Modern Treatment Methods for Hypertension', 'Role of the Immune System in Oncology', 'Antibiotic Resistance: Causes and Solutions', 'Basics of Evidence-Based Medicine', 'Prevention of Cardiovascular Diseases'],
       cta: 'Write a medical paper →', step2: 'Medicine, pharmacology, anatomy, etc.',
@@ -263,8 +263,8 @@ const SPECIALTIES: Record<string, Specialty> = {
 const UI = {
   ru: {
     nav: { home: 'Главная', pricing: 'Цены', faq: 'FAQ', login: 'Войти', start: 'Начать бесплатно', dashboard: 'Личный кабинет' },
-    statsStudents: 'Студентов', statsArticles: 'Статей создано', statsLangs: '8 языков', statsTime: 'Среднее время',
-    topicsTitle: 'Популярные темы для', step1t: 'Введи тему', step1d: 'Напиши название своей статьи', step2t: 'Выбери язык', step3t: 'ИИ пишет', step3d: 'Полная статья со структурой и списком литературы за 2–3 минуты',
+    statsLangs: 'Доступные языки', statsTypes: 'Типа статьи', statsFormats: 'Формата экспорта',
+    topicsTitle: 'Популярные темы для', step1t: 'Введи тему', step1d: 'Напиши название своей статьи', step2t: 'Выбери язык', step3t: 'ИИ создаёт черновик', step3d: 'Проверь текст, факты и источники перед использованием.',
     bannerT: 'Начни прямо сейчас', bannerD: 'Первая статья бесплатно. Карта не нужна.', bannerBtn: 'Зарегистрироваться →',
     footer: 'Все права защищены.', ctaNote: 'Без кредитной карты · Первая статья бесплатно',
     backHome: '← Все специальности',
@@ -272,8 +272,8 @@ const UI = {
   },
   kz: {
     nav: { home: 'Басты', pricing: 'Баға', faq: 'FAQ', login: 'Кіру', start: 'Тегін бастау', dashboard: 'Кабинет' },
-    statsStudents: 'Студент', statsArticles: 'Мақала жасалды', statsLangs: '8 тіл', statsTime: 'Орташа уақыт',
-    topicsTitle: 'Танымал тақырыптар:', step1t: 'Тақырып енгіз', step1d: 'Мақалаңыздың атауын жазыңыз', step2t: 'Тіл таңда', step3t: 'ЖИ жазады', step3d: 'Толық мақала әдебиет тізімімен 2–3 минутта',
+    statsLangs: 'Қолжетімді тілдер', statsTypes: 'Мақала түрі', statsFormats: 'Экспорт пішімі',
+    topicsTitle: 'Танымал тақырыптар:', step1t: 'Тақырып енгіз', step1d: 'Мақалаңыздың атауын жазыңыз', step2t: 'Тіл таңда', step3t: 'ЖИ нобай жасайды', step3d: 'Қолданар алдында мәтінді, фактілер мен дереккөздерді тексеріңіз.',
     bannerT: 'Қазір бастаңыз', bannerD: 'Бірінші мақала тегін. Карта керек емес.', bannerBtn: 'Тіркелу →',
     footer: 'Барлық құқықтар қорғалған.', ctaNote: 'Карта керек емес · Бірінші мақала тегін',
     backHome: '← Барлық мамандықтар',
@@ -281,8 +281,8 @@ const UI = {
   },
   en: {
     nav: { home: 'Home', pricing: 'Pricing', faq: 'FAQ', login: 'Sign in', start: 'Start free', dashboard: 'Dashboard' },
-    statsStudents: 'Students', statsArticles: 'Articles created', statsLangs: '8 languages', statsTime: 'Avg time',
-    topicsTitle: 'Popular topics for', step1t: 'Enter topic', step1d: 'Write the title of your paper', step2t: 'Choose language', step3t: 'AI writes', step3d: 'Full article with structure and bibliography in 2–3 minutes',
+    statsLangs: 'Available languages', statsTypes: 'Article types', statsFormats: 'Export formats',
+    topicsTitle: 'Popular topics for', step1t: 'Enter topic', step1d: 'Write the title of your paper', step2t: 'Choose language', step3t: 'AI creates a draft', step3d: 'Review the text, facts, and sources before using it.',
     bannerT: 'Start right now', bannerD: 'First article free. No card needed.', bannerBtn: 'Sign up →',
     footer: 'All rights reserved.', ctaNote: 'No credit card · First article free',
     backHome: '← All specialties',
@@ -290,8 +290,8 @@ const UI = {
   },
   es: {
     nav: { home: 'Inicio', pricing: 'Precios', faq: 'FAQ', login: 'Iniciar sesión', start: 'Comenzar gratis', dashboard: 'Panel' },
-    statsStudents: 'Estudiantes', statsArticles: 'Artículos creados', statsLangs: '8 idiomas', statsTime: 'Tiempo prom.',
-    topicsTitle: 'Temas populares para', step1t: 'Ingresa el tema', step1d: 'Escribe el título de tu trabajo', step2t: 'Elige idioma', step3t: 'La IA escribe', step3d: 'Artículo completo con estructura y bibliografía en 2–3 minutos',
+    statsLangs: 'Idiomas disponibles', statsTypes: 'Tipos de artículo', statsFormats: 'Formatos de exportación',
+    topicsTitle: 'Temas populares para', step1t: 'Ingresa el tema', step1d: 'Escribe el título de tu trabajo', step2t: 'Elige idioma', step3t: 'La IA crea un borrador', step3d: 'Revisa el texto, los datos y las fuentes antes de usarlo.',
     bannerT: 'Empieza ahora mismo', bannerD: 'Primer artículo gratis. Sin tarjeta.', bannerBtn: 'Registrarse →',
     footer: 'Todos los derechos reservados.', ctaNote: 'Sin tarjeta · Primer artículo gratis',
     backHome: '← Todas las especialidades',
@@ -299,8 +299,8 @@ const UI = {
   },
   pt: {
     nav: { home: 'Início', pricing: 'Preços', faq: 'FAQ', login: 'Entrar', start: 'Começar grátis', dashboard: 'Painel' },
-    statsStudents: 'Estudantes', statsArticles: 'Artigos criados', statsLangs: '8 idiomas', statsTime: 'Tempo médio',
-    topicsTitle: 'Tópicos populares para', step1t: 'Insira o tema', step1d: 'Escreva o título do seu artigo', step2t: 'Escolha o idioma', step3t: 'A IA escreve', step3d: 'Artigo completo com estrutura e bibliografia em 2–3 minutos',
+    statsLangs: 'Idiomas disponíveis', statsTypes: 'Tipos de artigo', statsFormats: 'Formatos de exportação',
+    topicsTitle: 'Tópicos populares para', step1t: 'Insira o tema', step1d: 'Escreva o título do seu artigo', step2t: 'Escolha o idioma', step3t: 'A IA cria um rascunho', step3d: 'Revise o texto, os fatos e as fontes antes de usar.',
     bannerT: 'Comece agora', bannerD: 'Primeiro artigo grátis. Sem cartão.', bannerBtn: 'Cadastrar →',
     footer: 'Todos os direitos reservados.', ctaNote: 'Sem cartão · Primeiro artigo grátis',
     backHome: '← Todas as especialidades',
@@ -308,8 +308,8 @@ const UI = {
   },
   ar: {
     nav: { home: 'الرئيسية', pricing: 'الأسعار', faq: 'FAQ', login: 'تسجيل الدخول', start: 'ابدأ مجاناً', dashboard: 'لوحة التحكم' },
-    statsStudents: 'طالب', statsArticles: 'مقالة منشأة', statsLangs: '8 لغات', statsTime: 'الوقت المتوسط',
-    topicsTitle: 'مواضيع شائعة لـ', step1t: 'أدخل الموضوع', step1d: 'اكتب عنوان مقالتك', step2t: 'اختر اللغة', step3t: 'يكتب الذكاء الاصطناعي', step3d: 'مقالة كاملة بالهيكل والمراجع في 2–3 دقائق',
+    statsLangs: 'اللغات المتاحة', statsTypes: 'أنواع المقالات', statsFormats: 'صيغ التصدير',
+    topicsTitle: 'مواضيع شائعة لـ', step1t: 'أدخل الموضوع', step1d: 'اكتب عنوان مقالتك', step2t: 'اختر اللغة', step3t: 'ينشئ الذكاء الاصطناعي مسودة', step3d: 'راجع النص والحقائق والمصادر قبل الاستخدام.',
     bannerT: 'ابدأ الآن', bannerD: 'المقالة الأولى مجانية. لا حاجة لبطاقة.', bannerBtn: 'التسجيل ←',
     footer: 'جميع الحقوق محفوظة.', ctaNote: 'بدون بطاقة · المقالة الأولى مجانية',
     backHome: '← جميع التخصصات',
@@ -317,8 +317,8 @@ const UI = {
   },
   fr: {
     nav: { home: 'Accueil', pricing: 'Tarifs', faq: 'FAQ', login: 'Se connecter', start: 'Commencer gratuitement', dashboard: 'Mon espace' },
-    statsStudents: 'Étudiants', statsArticles: 'Articles créés', statsLangs: '8 langues', statsTime: 'Temps moyen',
-    topicsTitle: 'Sujets populaires pour', step1t: 'Entrez le sujet', step1d: "Écrivez le titre de votre article", step2t: 'Choisir la langue', step3t: "L'IA écrit", step3d: 'Article complet avec structure et bibliographie en 2–3 minutes',
+    statsLangs: 'Langues disponibles', statsTypes: 'Types de texte', statsFormats: 'Formats d’export',
+    topicsTitle: 'Sujets populaires pour', step1t: 'Entrez le sujet', step1d: "Écrivez le titre de votre article", step2t: 'Choisir la langue', step3t: "L'IA crée un brouillon", step3d: 'Vérifiez le texte, les faits et les sources avant utilisation.',
     bannerT: 'Commencez maintenant', bannerD: 'Premier article gratuit. Sans carte.', bannerBtn: "S'inscrire →",
     footer: 'Tous droits réservés.', ctaNote: 'Sans carte · Premier article gratuit',
     backHome: '← Toutes les spécialités',
@@ -326,8 +326,8 @@ const UI = {
   },
   de: {
     nav: { home: 'Startseite', pricing: 'Preise', faq: 'FAQ', login: 'Anmelden', start: 'Kostenlos starten', dashboard: 'Mein Bereich' },
-    statsStudents: 'Studierende', statsArticles: 'Erstellte Artikel', statsLangs: '8 Sprachen', statsTime: 'Ø Zeit',
-    topicsTitle: 'Beliebte Themen für', step1t: 'Thema eingeben', step1d: 'Schreiben Sie den Titel Ihres Artikels', step2t: 'Sprache wählen', step3t: 'KI schreibt', step3d: 'Vollständiger Artikel mit Struktur und Literaturverzeichnis in 2–3 Minuten',
+    statsLangs: 'Verfügbare Sprachen', statsTypes: 'Textarten', statsFormats: 'Exportformate',
+    topicsTitle: 'Beliebte Themen für', step1t: 'Thema eingeben', step1d: 'Schreiben Sie den Titel Ihres Artikels', step2t: 'Sprache wählen', step3t: 'KI erstellt einen Entwurf', step3d: 'Prüfen Sie Text, Fakten und Quellen vor der Verwendung.',
     bannerT: 'Jetzt starten', bannerD: 'Erster Artikel kostenlos. Keine Karte nötig.', bannerBtn: 'Registrieren →',
     footer: 'Alle Rechte vorbehalten.', ctaNote: 'Keine Kreditkarte · Erster Artikel kostenlos',
     backHome: '← Alle Fachrichtungen',
@@ -362,17 +362,20 @@ export default function SpecialtyPage() {
     return (
       <main style={{ fontFamily: "'Segoe UI', Arial, sans-serif", minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#f9fafb', gap: 16 }}>
         <div style={{ fontSize: 48 }}>🔍</div>
-        <h1 style={{ fontSize: 24, fontWeight: 800, color: '#0f172a', margin: 0 }}>Страница не найдена</h1>
-        <Link href="/" style={{ color: '#2563eb', fontWeight: 600, textDecoration: 'none' }}>← На главную</Link>
+        <h1 style={{ fontSize: 24, fontWeight: 800, color: '#0f172a', margin: 0 }}>
+          {({ ru: 'Страница не найдена', kz: 'Бет табылмады', en: 'Page not found', es: 'Página no encontrada', pt: 'Página não encontrada', ar: 'الصفحة غير موجودة', fr: 'Page introuvable', de: 'Seite nicht gefunden' } as Record<string, string>)[lang] ?? 'Page not found'}
+        </h1>
+        <Link href="/" style={{ color: '#2563eb', fontWeight: 600, textDecoration: 'none' }}>
+          {({ ru: '← На главную', kz: '← Басты бетке', en: '← Home', es: '← Inicio', pt: '← Início', ar: '← الرئيسية', fr: '← Accueil', de: '← Startseite' } as Record<string, string>)[lang] ?? '← Home'}
+        </Link>
       </main>
     )
   }
 
   const stats = [
-    { v: '10 000+', l: ui.statsStudents },
-    { v: '100 000+', l: ui.statsArticles },
-    { v: ui.statsLangs, l: 'RU, KZ, EN, ES, PT, AR, FR, DE' },
-    { v: '5 min', l: ui.statsTime },
+    { v: '8', l: ui.statsLangs },
+    { v: '4', l: ui.statsTypes },
+    { v: '2', l: ui.statsFormats },
   ]
 
   const steps = [
@@ -520,7 +523,7 @@ export default function SpecialtyPage() {
         <div style={{ maxWidth: 800, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
             <h2 style={{ fontSize: 'clamp(24px, 3.5vw, 38px)', fontWeight: 900, color: '#0f172a', letterSpacing: '-1.2px', margin: 0 }}>
-              {lang === 'ru' ? 'Как это работает' : lang === 'kz' ? 'Қалай жұмыс істейді' : 'How it works'}
+              {({ ru: 'Как это работает', kz: 'Қалай жұмыс істейді', en: 'How it works', es: 'Cómo funciona', pt: 'Como funciona', ar: 'كيف يعمل', fr: 'Comment ça marche', de: 'Wie es funktioniert' } as Record<string, string>)[lang] ?? 'How it works'}
             </h2>
           </div>
           <div className="sp-steps-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>

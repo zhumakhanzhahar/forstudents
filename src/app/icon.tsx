@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const size = { width: 32, height: 32 }
+export const size = { width: 512, height: 512 }
 export const contentType = 'image/png'
 
 export default function Icon() {
@@ -8,10 +8,9 @@ export default function Icon() {
     (
       <div
         style={{
-          width: 32,
-          height: 32,
+          width: 512,
+          height: 512,
           background: '#2563eb',
-          borderRadius: 8,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -20,7 +19,7 @@ export default function Icon() {
         <span
           style={{
             color: '#fff',
-            fontSize: 20,
+            fontSize: 320,
             fontWeight: 900,
             fontFamily: 'sans-serif',
             lineHeight: 1,

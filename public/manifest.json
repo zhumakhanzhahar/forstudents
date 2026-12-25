@@ -1,0 +1,39 @@
+{
+  "name": "ForStudents — AI Academic Writing",
+  "short_name": "ForStudents",
+  "description": "Create and edit academic drafts with AI in 8 languages. Verify facts and sources before using generated content.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["education", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Создать статью",
+      "short_name": "Создать",
+      "url": "/dashboard",
+      "description": "Создать новую академическую статью"
+    },
+    {
+      "name": "Мои статьи",
+      "short_name": "Статьи",
+      "url": "/articles",
+      "description": "Открыть список статей"
+    }
+  ]
+}

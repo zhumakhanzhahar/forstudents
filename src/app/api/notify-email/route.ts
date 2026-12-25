@@ -4,6 +4,15 @@ import { createServerSupabaseClient } from '@/lib/supabase'
 
 type EmailType = 'limit_warning' | 'limit_zero' | 'new_login' | 'kaspi_activation_failed'
 
+function esc(str: unknown): string {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .slice(0, 500)
+}
+
 async function sendEmail(to: string, subject: string, html: string) {
   const key = process.env.RESEND_API_KEY
   if (!key) return false // Email not configured — skip silently
@@ -62,7 +71,7 @@ export async function POST(req: NextRequest) {
         </div>`
     } else if (type === 'new_login') {
       subject = 'ForStudents: вход с нового устройства'
-      const device = ctx.ua ? ctx.ua.slice(0, 100) : 'Неизвестное устройство'
+      const device = esc(ctx.ua || 'Неизвестное устройство')
       html = `
         <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; padding: 32px 20px;">
           <div style="text-align: center; margin-bottom: 24px;">
@@ -80,7 +89,13 @@ export async function POST(req: NextRequest) {
           <p style="color: #94a3b8; font-size: 12px;">ForStudents · <a href="https://forstudents.online/settings" style="color: #94a3b8;">Настройки</a></p>
         </div>`
     } else if (type === 'kaspi_activation_failed') {
-      const { userId: uid, plan: pl, error: errMsg } = ctx
+      const internalSecret = req.headers.get('x-internal-secret')
+      if (internalSecret !== process.env.CRON_SECRET) {
+        return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+      }
+      const uid = esc(ctx.userId)
+      const pl = esc(ctx.plan)
+      const errMsg = esc(ctx.error)
       subject = '⚠️ ForStudents: Kaspi payment activation failed'
       html = `<div style="font-family:Arial,sans-serif;max-width:520px;padding:24px">
         <h2 style="color:#dc2626">Kaspi payment failed to activate</h2>

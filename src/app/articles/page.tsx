@@ -13,7 +13,9 @@ type SortKey = 'date' | 'name' | 'words'
 type Tab = 'all' | 'trash'
 
 export default function ArticlesPage() {
-  const { t, theme, isDark, toggleDark } = useLang()
+  const { t, locale, theme, isDark, toggleDark } = useLang()
+  const LOCALE_MAP: Record<string, string> = { ru: 'ru-RU', kz: 'kk-KZ', en: 'en-US', es: 'es-ES', pt: 'pt-BR', ar: 'ar-SA', fr: 'fr-FR', de: 'de-DE' }
+  const dateLocale = LOCALE_MAP[locale] ?? 'ru-RU'
   const a = t.articles
   const c = theme
   const [articles, setArticles] = useState<Article[]>([])
@@ -27,6 +29,7 @@ export default function ArticlesPage() {
   const [renamingId, setRenamingId] = useState<string | null>(null)
   const [renameValue, setRenameValue] = useState('')
   const [savingRename, setSavingRename] = useState(false)
+  const [showScrollTop, setShowScrollTop] = useState(false)
   const supabase = createClient()
   const router = useRouter()
 
@@ -41,6 +44,9 @@ export default function ArticlesPage() {
       setLoading(false)
     }
     load()
+    const onScroll = () => setShowScrollTop(window.scrollY > 400)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   const moveToTrash = (id: string) => {
@@ -100,7 +106,12 @@ export default function ArticlesPage() {
   return (
     <main style={{ fontFamily: "'Segoe UI', Arial, sans-serif", background: c.bg, color: c.text, minHeight: '100vh' }}>
       <style>{`
-        @media (max-width: 500px) {
+        @keyframes skeleton-pulse { 0%,100%{opacity:0.4} 50%{opacity:0.8} }
+        .skeleton { animation:skeleton-pulse 1.4s ease-in-out infinite; }
+        .scroll-top-btn { position:fixed; bottom:32px; right:32px; width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#2563eb,#7c3aed); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(99,102,241,0.45); transition:opacity 0.3s ease,transform 0.3s ease; z-index:999; }
+        .scroll-top-btn:hover { transform:translateY(-3px) scale(1.08); }
+        .scroll-top-btn svg { width:20px; height:20px; fill:none; stroke:#fff; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+        @media (max-width: 600px) {
           .article-row { flex-direction: column !important; align-items: flex-start !important; }
           .article-row-actions { align-self: flex-end !important; }
           .articles-filter-row { flex-direction: column !important; }
@@ -158,7 +169,18 @@ export default function ArticlesPage() {
         </div>
 
         {loading ? (
-          <p style={{ color: c.textLight, fontSize: 14, textAlign: 'center', padding: '3rem' }}>{a.loading}</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {[1,2,3,4].map(i => (
+              <div key={i} style={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: 12, padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div className="skeleton" style={{ width: 38, height: 38, borderRadius: 9, background: c.border, flexShrink: 0 }} />
+                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <div className="skeleton" style={{ height: 13, width: `${50 + i * 10}%`, borderRadius: 6, background: c.border }} />
+                  <div className="skeleton" style={{ height: 11, width: '35%', borderRadius: 6, background: c.border }} />
+                </div>
+                <div className="skeleton" style={{ width: 60, height: 28, borderRadius: 8, background: c.border, flexShrink: 0 }} />
+              </div>
+            ))}
+          </div>
         ) : tab === 'trash' && sorted.length === 0 ? (
           <div style={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: 14, padding: '60px', textAlign: 'center', color: c.textLight }}>
             <p style={{ fontSize: 40, margin: '0 0 12px' }}>🗑️</p>
@@ -201,7 +223,7 @@ export default function ArticlesPage() {
                       <Link href={`/articles/${x.id}`} style={{ textDecoration: 'none' }}>
                         <p style={{ fontSize: 14, fontWeight: 600, margin: '0 0 3px', color: c.text, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{x.title}</p>
                         <p style={{ fontSize: 12, color: c.textLight, margin: 0 }}>
-                          {x.word_count} {a.words} · {new Date(x.created_at).toLocaleDateString('ru')} · {ARTICLE_TYPE_LABELS[x.type]}
+                          {x.word_count} {a.words} · {new Date(x.created_at).toLocaleDateString(dateLocale)} · {ARTICLE_TYPE_LABELS[x.type]}
                         </p>
                       </Link>
                     )}
@@ -245,6 +267,12 @@ export default function ArticlesPage() {
           </div>
         )}
       </div>
+
+      <button className="scroll-top-btn" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        style={{ opacity: showScrollTop ? 1 : 0, pointerEvents: showScrollTop ? 'auto' : 'none', transform: showScrollTop ? 'translateY(0)' : 'translateY(12px)' }}
+        aria-label="Scroll to top">
+        <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15" /></svg>
+      </button>
     </main>
   )
 }

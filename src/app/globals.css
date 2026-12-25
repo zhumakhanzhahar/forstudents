@@ -9,6 +9,12 @@ html { overflow-x: hidden; }
 body { background: #f9fafb; color: #0f172a; min-height: 100vh; overflow-x: hidden; }
 .mobile-lang { display: none; }
 
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible,
+select:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
 /* Remove 300ms tap delay on all interactive elements */
 a, button, input, textarea, select, [role="button"] {
   touch-action: manipulation;
@@ -26,6 +32,20 @@ a, button, input, textarea, select, [role="button"] {
   to   { opacity: 1; transform: translateY(0); }
 }
 .fade-in { animation: fadeIn 0.35s ease; }
+
+/* ── Global page entrance animations (used on all pages) ── */
+@keyframes gWordReveal { from{opacity:0;transform:translateY(22px);filter:blur(5px)} to{opacity:1;transform:translateY(0);filter:blur(0)} }
+@keyframes gFadeInUp   { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+@keyframes gFadeInDown { from{opacity:0;transform:translateY(-12px)} to{opacity:1;transform:translateY(0)} }
+@keyframes gGradient   { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+
+.g-word { display:inline-block; animation:gWordReveal 0.55s cubic-bezier(0.16,1,0.3,1) both; margin-right:0.28em; }
+.g-word:last-child { margin-right:0; }
+.g-fade-down { animation:gFadeInDown 0.65s ease both; }
+.g-fade-up   { animation:gFadeInUp 0.7s ease both; }
+.g-gradient  { background:linear-gradient(135deg,#60a5fa 0%,#a78bfa 40%,#f472b6 70%,#60a5fa 100%);background-size:250% 250%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gGradient 5s ease infinite; }
+.g-reveal    { opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease; }
+.g-reveal.visible { opacity:1;transform:translateY(0); }
 
 @keyframes fadeInSection {
   from { opacity: 0; transform: translateY(12px); }
@@ -72,6 +92,15 @@ a, button, input, textarea, select, [role="button"] {
   .mobile-plans   { padding: 0 16px !important; }
   .mobile-full    { width: 100% !important; }
 }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 
 /* Print / PDF */
 @media print {

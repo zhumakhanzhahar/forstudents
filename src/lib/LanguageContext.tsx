@@ -1,7 +1,9 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
 import { translations, LOCALES, type Locale } from './translations'
+import { createClient } from '@/lib/supabase'
 
 type Translation = (typeof translations)[Locale]
 
@@ -49,26 +51,39 @@ function readCookie(name: string): string | null {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>('ru')
+  const pathname = usePathname()
+  const routeLocale = LOCALES.find(l => l.id === pathname.split('/')[1])?.id
+  const [locale, setLocaleState] = useState<Locale>(routeLocale ?? 'ru')
   const [isDark, setIsDark] = useState(false)
 
   useEffect(() => {
+    if (routeLocale) {
+      setLocaleState(routeLocale)
+      try { localStorage.setItem('ui-locale', routeLocale) } catch {}
+      return
+    }
     try {
       const savedLang = localStorage.getItem('ui-locale') as Locale | null
       if (savedLang && translations[savedLang]) {
         setLocaleState(savedLang)
       } else {
-        // Нет явного выбора пользователя — используем гео-определение из cookie
         const geoLang = readCookie('geo-locale') as Locale | null
         if (geoLang && translations[geoLang]) setLocaleState(geoLang)
       }
       setIsDark(localStorage.getItem('ui-dark') === '1')
     } catch {}
-  }, [])
+  }, [routeLocale])
 
   const setLocale = (l: Locale) => {
     setLocaleState(l)
     try { localStorage.setItem('ui-locale', l) } catch {}
+    try {
+      const supabase = createClient()
+      supabase.auth.getUser().then(({ data: { user } }) => {
+        // @ts-ignore
+        if (user) supabase.from('profiles').update({ locale: l }).eq('id', user.id).then(() => {})
+      })
+    } catch {}
   }
   const toggleDark = () => setIsDark(prev => {
     try { localStorage.setItem('ui-dark', prev ? '0' : '1') } catch {}
@@ -77,6 +92,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const isRtl = LOCALES.find(l => l.id === locale)?.rtl ?? false
   const theme = isDark ? dark : light
+
+  useEffect(() => {
+    const documentLanguage = locale === 'kz' ? 'kk' : locale
+    document.documentElement.lang = documentLanguage
+    document.documentElement.dir = isRtl ? 'rtl' : 'ltr'
+  }, [locale, isRtl])
 
   return (
     <Ctx.Provider value={{ locale, setLocale, t: translations[locale] as Translation, isRtl, isDark, toggleDark, theme }}>

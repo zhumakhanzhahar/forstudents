@@ -88,8 +88,12 @@ CONTENT: Текст раздела (~350 слов, 3 абзаца)
       .eq('user_id', user.id)
 
     return NextResponse.json({ heading, content })
-  } catch (error: any) {
-    console.error('Regenerate error:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+  } catch (error: unknown) {
+    console.error('[api/regenerate] Request failed', error)
+    const isProviderError = error instanceof Anthropic.APIError
+    return NextResponse.json(
+      { error: isProviderError ? 'AI_SERVICE_ERROR' : 'REGENERATION_FAILED' },
+      { status: isProviderError ? 502 : 500 },
+    )
   }
 }
