@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { NextRequest, NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
+import { ANTHROPIC_MODEL } from '@/lib/anthropic'
 import { createServerSupabaseClient } from '@/lib/supabase'
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
@@ -85,7 +86,7 @@ export async function POST(req: NextRequest) {
       const systemPrompt = `Ты — академический редактор. ${langInstruction} Перепиши предоставленный раздел статьи, сделав его примерно в 2 раза длиннее (500–600 слов). Добавь больше деталей, примеров, пояснений и аргументов. Сохрани академический стиль. Верни только текст раздела без заголовка и без markdown-разметки.`
 
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5',
+        model: ANTHROPIC_MODEL,
         max_tokens: 1500,
         system: systemPrompt,
         messages: [
@@ -103,7 +104,7 @@ export async function POST(req: NextRequest) {
       const systemPrompt = `Ты — академический редактор. ${langInstruction} Перепиши предоставленный раздел статьи, сократив его примерно вдвое (150–200 слов). Сохрани главные мысли и академический стиль. Верни только текст раздела без заголовка и без markdown-разметки.`
 
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5',
+        model: ANTHROPIC_MODEL,
         max_tokens: 600,
         system: systemPrompt,
         messages: [
@@ -121,7 +122,7 @@ export async function POST(req: NextRequest) {
       const systemPrompt = `Ты — академический редактор. ${langInstruction} Перепиши предоставленный раздел в более формальном академическом стиле: используй научную терминологию, сложные синтаксические конструкции, безличные обороты. Сохрани объём и смысл. Верни только текст раздела без заголовка и без markdown-разметки.`
 
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5',
+        model: ANTHROPIC_MODEL,
         max_tokens: 1200,
         system: systemPrompt,
         messages: [
@@ -139,7 +140,7 @@ export async function POST(req: NextRequest) {
       const systemPrompt = `Ты — редактор. ${langInstruction} Перепиши предоставленный раздел более простым и доступным языком: короткие предложения, понятные слова, без лишнего жаргона. Сохрани смысл и объём. Верни только текст раздела без заголовка и без markdown-разметки.`
 
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5',
+        model: ANTHROPIC_MODEL,
         max_tokens: 1200,
         system: systemPrompt,
         messages: [
@@ -157,7 +158,7 @@ export async function POST(req: NextRequest) {
       const systemPrompt = `Ты — академический редактор. ${langInstruction} Напиши аннотацию (abstract) объёмом около 150 слов для научной статьи на указанную тему. Аннотация должна кратко описывать цель, методы, результаты и выводы. Верни только текст аннотации без заголовка.`
 
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5',
+        model: ANTHROPIC_MODEL,
         max_tokens: 400,
         system: systemPrompt,
         messages: [
@@ -183,7 +184,7 @@ export async function POST(req: NextRequest) {
       const systemPrompt = `Ты — академический библиограф. ${langInstruction} Сгенерируй 8 библиографических ссылок для научной статьи на указанную тему. Используй реалистичные источники в формате APA (автор, год, название, издание). Верни каждую ссылку с новой строки, без нумерации и без markdown.`
 
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5',
+        model: ANTHROPIC_MODEL,
         max_tokens: 1000,
         system: systemPrompt,
         messages: [
@@ -213,7 +214,7 @@ export async function POST(req: NextRequest) {
       const systemPrompt = `Ты — редактор-антиплагиат. ${langInstruction} Перефразируй предоставленный текст: измени формулировки, структуру предложений и порядок слов, сохраняя смысл. Цель — сделать текст более оригинальным. Верни только перефразированный текст в виде обычного текста без markdown-разметки.`
 
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5',
+        model: ANTHROPIC_MODEL,
         max_tokens: 4000,
         system: systemPrompt,
         messages: [
@@ -230,7 +231,7 @@ export async function POST(req: NextRequest) {
       const systemPrompt = `Ты — детектор AI-текста. Проанализируй предоставленный текст и оцени вероятность того, что он написан искусственным интеллектом. Учитывай: повторяющиеся шаблоны, чрезмерно ровный стиль, отсутствие личного голоса, типичные AI-конструкции. Верни ТОЛЬКО одно целое число от 40 до 90 — процент вероятности AI-генерации. Никаких пояснений, только число.`
 
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5',
+        model: ANTHROPIC_MODEL,
         max_tokens: 10,
         system: systemPrompt,
         messages: [
@@ -249,7 +250,7 @@ export async function POST(req: NextRequest) {
       const systemPrompt = `Ты — академический эксперт. ${langInstruction} Оцени качество научной статьи по шкале от 1 до 10, учитывая структуру, аргументацию и оформление. Верни ответ строго в формате JSON: {"score": <число от 1 до 10>, "feedback": "<2-3 предложения с конкретными замечаниями>"}. Только JSON, без дополнительного текста.`
 
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5',
+        model: ANTHROPIC_MODEL,
         max_tokens: 300,
         system: systemPrompt,
         messages: [
@@ -292,7 +293,7 @@ export async function POST(req: NextRequest) {
       ]
 
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5',
+        model: ANTHROPIC_MODEL,
         max_tokens: 800,
         system: systemPrompt,
         messages,
@@ -306,7 +307,7 @@ export async function POST(req: NextRequest) {
     if (action === 'summary') {
       const systemPrompt = `Ты — академический редактор. ${langInstruction} Напиши краткое содержание статьи в 3-5 предложениях. Охвати основные идеи, методы и выводы. Верни только текст без заголовка и без markdown.`
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5', max_tokens: 300, system: systemPrompt,
+        model: ANTHROPIC_MODEL, max_tokens: 300, system: systemPrompt,
         messages: [{ role: 'user', content: `Тема: ${topic || ''}\n\nСодержание:\n${content}` }],
       })
       return NextResponse.json({ summary: response.content[0].text.trim() })
@@ -316,7 +317,7 @@ export async function POST(req: NextRequest) {
     if (action === 'keywords') {
       const systemPrompt = `Ты — академический редактор. ${langInstruction} Выдели 5-8 ключевых слов или словосочетаний из текста. Верни их через запятую без нумерации и пояснений.`
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5', max_tokens: 120, system: systemPrompt,
+        model: ANTHROPIC_MODEL, max_tokens: 120, system: systemPrompt,
         messages: [{ role: 'user', content: `Тема: ${topic || ''}\n\n${content}` }],
       })
       const raw = response.content[0].text.trim()
@@ -331,7 +332,7 @@ export async function POST(req: NextRequest) {
     if (action === 'glossary') {
       const systemPrompt = `Ты — академический эксперт. ${langInstruction} Найди 5-7 ключевых терминов из текста и объясни каждый в 1-2 предложениях. Формат строго: "Термин: объяснение" на каждой строке. Только текст, без markdown.`
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5', max_tokens: 700, system: systemPrompt,
+        model: ANTHROPIC_MODEL, max_tokens: 700, system: systemPrompt,
         messages: [{ role: 'user', content: content }],
       })
       return NextResponse.json({ glossary: response.content[0].text.trim() })
@@ -341,7 +342,7 @@ export async function POST(req: NextRequest) {
     if (action === 'presentation') {
       const systemPrompt = `Ты — эксперт по презентациям. ${langInstruction} Создай план презентации по статье на 8-10 слайдов. Для каждого: заголовок и 3 тезиса. Формат строго: "Слайд N: Заголовок\\n- Тезис 1\\n- Тезис 2\\n- Тезис 3". Без markdown.`
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5', max_tokens: 1200, system: systemPrompt,
+        model: ANTHROPIC_MODEL, max_tokens: 1200, system: systemPrompt,
         messages: [{ role: 'user', content: `Тема: ${topic || ''}\n\nСодержание:\n${content}` }],
       })
       return NextResponse.json({ presentation: response.content[0].text.trim() })
@@ -351,7 +352,7 @@ export async function POST(req: NextRequest) {
     if (action === 'qa') {
       const systemPrompt = `Ты — преподаватель. ${langInstruction} Сгенерируй 5 вопросов по теме с подробными ответами для подготовки к защите. Формат: "В: вопрос\\nО: ответ\\n". Без markdown.`
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5', max_tokens: 1500, system: systemPrompt,
+        model: ANTHROPIC_MODEL, max_tokens: 1500, system: systemPrompt,
         messages: [{ role: 'user', content: `Тема: ${topic || ''}\n\nСодержание:\n${content}` }],
       })
       return NextResponse.json({ qa: response.content[0].text.trim() })
@@ -361,7 +362,7 @@ export async function POST(req: NextRequest) {
     if (action === 'improve') {
       const systemPrompt = `Ты — академический редактор. ${langInstruction} Улучши предоставленный черновик: исправь стиль, грамматику, сделай текст более академичным и структурированным. Сохрани содержание и объём. Верни только улучшенный текст без заголовка и без markdown.`
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5', max_tokens: 2000, system: systemPrompt,
+        model: ANTHROPIC_MODEL, max_tokens: 2000, system: systemPrompt,
         messages: [{ role: 'user', content: content }],
       })
       const result = response.content[0].text.trim()
@@ -373,7 +374,7 @@ export async function POST(req: NextRequest) {
     if (action === 'addstats') {
       const systemPrompt = `Ты — академический исследователь. ${langInstruction} Дополни текст раздела 2-3 статистическими данными, цифрами и фактами по теме с реалистичными источниками. Верни расширенный текст без заголовка и без markdown.`
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5', max_tokens: 1500, system: systemPrompt,
+        model: ANTHROPIC_MODEL, max_tokens: 1500, system: systemPrompt,
         messages: [{ role: 'user', content: `Раздел: ${heading || ''}\n\n${content}` }],
       })
       const result = response.content[0].text.trim()
@@ -397,7 +398,7 @@ export async function POST(req: NextRequest) {
 Верни только переписанный текст без заголовка и без markdown.`
 
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5',
+        model: ANTHROPIC_MODEL,
         max_tokens: 1500,
         system: systemPrompt,
         messages: [{ role: 'user', content: `Раздел: ${heading || ''}\n\n${content}` }],
@@ -412,7 +413,7 @@ export async function POST(req: NextRequest) {
     if (action === 'plan') {
       const systemPrompt = `Ты — научный руководитель. ${langInstruction} Создай подробный план доклада/защиты: введение (1-2 мин), 3-4 основные части (по 2-3 мин), заключение (1-2 мин), ответы на вопросы. Укажи ключевые тезисы для каждой части. Без markdown.`
       const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5', max_tokens: 1000, system: systemPrompt,
+        model: ANTHROPIC_MODEL, max_tokens: 1000, system: systemPrompt,
         messages: [{ role: 'user', content: `Тема: ${topic || ''}\n\nСодержание:\n${content}` }],
       })
       return NextResponse.json({ plan: response.content[0].text.trim() })

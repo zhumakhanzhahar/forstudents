@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { NextRequest, NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
+import { ANTHROPIC_MODEL } from '@/lib/anthropic'
 import { createServerSupabaseClient } from '@/lib/supabase'
 import type { ArticleType } from '@/types/database'
 
@@ -52,7 +53,7 @@ CONTENT: Текст раздела (~350 слов, 3 абзаца)
       : `Тема статьи: ${topic}`
 
     const message = await anthropic.messages.create({
-      model: 'claude-sonnet-4-5',
+      model: ANTHROPIC_MODEL,
       max_tokens: 2000,
       system: systemPrompt,
       messages: [{ role: 'user', content: userMsg }],

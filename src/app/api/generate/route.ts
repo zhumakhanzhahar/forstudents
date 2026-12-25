@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { NextRequest, NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
+import { ANTHROPIC_MODEL } from '@/lib/anthropic'
 import { createServerSupabaseClient } from '@/lib/supabase'
 import type { ArticleType, ArticleSection } from '@/types/database'
 import { PLAN_LIMITS } from '@/types/database'
@@ -420,7 +421,7 @@ export async function POST(request: NextRequest) {
       : topicInstruction
 
     const message = await anthropic.messages.create({
-      model: 'claude-sonnet-4-5',
+      model: ANTHROPIC_MODEL,
       max_tokens: 8192,
       system: buildPrompt(validLang, type, validWordCount, validCitation),
       messages: [{ role: 'user', content: userMessage }],
