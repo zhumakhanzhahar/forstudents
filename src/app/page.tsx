@@ -716,7 +716,7 @@ export default function HomePage() {
           {/* scrolling track — two identical sets for seamless loop */}
           <div className="marquee-track" style={{ display: 'flex', alignItems: 'center', width: 'max-content', animation: 'marqueeScroll 22s linear infinite' }}>
             {[0, 1].map(copy => (
-              <div key={copy} style={{ display: 'flex', alignItems: 'center', gap: 64, paddingRight: 64, flexShrink: 0 }}>
+              <div key={copy} aria-hidden={copy === 1} style={{ display: 'flex', alignItems: 'center', gap: 64, paddingRight: 64, flexShrink: 0 }}>
 
                 {/* Claude */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
@@ -802,7 +802,7 @@ export default function HomePage() {
 
         <div style={{ maxWidth: 780, margin: '0 auto', background: lc, border: `1px solid ${ld}`, borderRadius: 20, boxShadow: isDark ? '0 8px 40px rgba(0,0,0,0.4)' : '0 8px 40px rgba(0,0,0,0.08)', overflow: 'hidden' }}>
           {/* Article header bar */}
-          <div style={{ background: 'linear-gradient(135deg,#1e3a8a,#312e81)', padding: '20px 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <div style={{ background: 'linear-gradient(135deg,#1e3a8a,#1d4ed8)', padding: '20px 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <div style={{ width: 28, height: 28, background: 'rgba(255,255,255,0.15)', borderRadius: 7, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14 }}>📄</div>
               <span style={{ fontSize: 13, fontWeight: 700, color: 'rgba(255,255,255,0.9)' }}>{p.sampleHeader}</span>
