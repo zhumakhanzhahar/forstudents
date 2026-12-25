@@ -201,7 +201,6 @@ main .step-card:hover, main .review-card:hover {
   .mobile-section { padding: 50px 20px !important; }
   .mobile-cta     { margin: 20px 16px !important; padding: 32px 24px !important; flex-direction: column !important; text-align: center !important; }
   .mobile-footer  { padding: 24px 20px !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
-  .mobile-stats   { min-width: 0 !important; width: 50% !important; flex: none !important; }
   .mobile-plans   { padding: 0 16px !important; }
   .mobile-full    { width: 100% !important; }
 }

@@ -16,9 +16,6 @@ const pageTranslations = {
     sampleDisclaimer: 'Демонстрационный текст. Факты, цифры и ссылки могут быть иллюстративными — проверяйте первоисточники перед использованием.',
     responsibleTitle: 'ИИ помогает учиться, но не заменяет вашу работу',
     responsibleDesc: 'Проверяйте факты и оформление источников, а также соблюдайте правила своего учебного заведения.',
-    statTypes: 'типа статьи',
-    statFormats: 'формата экспорта',
-    publicArticles: 'Опубликованных статей',
     sampleHeader: 'ForStudents — Пример статьи',
     sampleCta: 'Попробовать бесплатно →',
     sampleCtaLoggedIn: 'Создать свою статью →',
@@ -28,7 +25,6 @@ const pageTranslations = {
     cta1: 'Попробовать бесплатно →', cta2: 'Посмотреть цены',
     ctaNote: 'Без кредитной карты · Первая статья бесплатно',
     intBadge: 'Надёжные интеграции',
-    s3l: 'RU, KZ, EN, ES, PT, AR, FR, DE',
     howTitle: 'Как это работает',
     steps: [{ n:'01', t:'Введи тему', d:'Напиши название своей статьи или СРС' },{ n:'02', t:'Выбери язык', d:'Русский, казахский, английский и другие' },{ n:'03', t:'ИИ создаёт черновик', d:'Платформа создаёт структурированный черновик для дальнейшей работы' },{ n:'04', t:'Проверь и скачай PDF или Word', d:'Отредактируй черновик и проверь требования учебного заведения перед сдачей' }],
     whyTitle: 'Почему выбирают нас',
@@ -58,9 +54,6 @@ const pageTranslations = {
     sampleDisclaimer: 'Көрсетілім мәтіні. Фактілер, сандар мен сілтемелер үлгі ретінде берілген — қолданар алдында дереккөздерді тексеріңіз.',
     responsibleTitle: 'ЖИ оқуға көмектеседі, бірақ өз жұмысыңызды алмастырмайды',
     responsibleDesc: 'Фактілер мен дереккөздердің рәсімделуін тексеріп, оқу орныңыздың ережелерін сақтаңыз.',
-    statTypes: 'мақала түрі',
-    statFormats: 'жүктеу пішімі',
-    publicArticles: 'Жарияланған мақалалар',
     sampleHeader: 'ForStudents — Мақала мысалы',
     sampleCta: 'Тегін бастау →',
     sampleCtaLoggedIn: 'Өз мақалаңызды жасау →',
@@ -70,7 +63,6 @@ const pageTranslations = {
     cta1: 'Тегін бастау →', cta2: 'Бағаларды қарау',
     ctaNote: 'Карта керек емес · Бірінші мақала тегін',
     intBadge: 'Сенімді интеграциялар',
-    s3l: 'RU, KZ, EN, ES, PT, AR, FR, DE',
     howTitle: 'Қалай жұмыс істейді',
     steps: [{ n:'01', t:'Тақырып енгіз', d:'Мақала немесе СӨЖ атауын жаз' },{ n:'02', t:'Тіл таңда', d:'Қазақша, орысша, ағылшынша және тағы басқа' },{ n:'03', t:'ЖИ нобай жасайды', d:'Платформа өңдеуге арналған құрылымды мәтін нобайын жасайды' },{ n:'04', t:'Тексеріп, PDF немесе Word жүкте', d:'Нобайды өңдеп, тапсырар алдында оқу орныңыздың талаптарын тексеріңіз' }],
     whyTitle: 'Неге бізді таңдайды',
@@ -100,9 +92,6 @@ const pageTranslations = {
     sampleDisclaimer: 'Demo text. Facts, figures, and references may be illustrative; verify them against original sources before use.',
     responsibleTitle: 'AI can support your studies, not replace your work',
     responsibleDesc: 'Check facts and source formatting, and follow your institution’s academic-integrity rules.',
-    statTypes: 'article types',
-    statFormats: 'export formats',
-    publicArticles: 'Public articles',
     sampleHeader: 'ForStudents — Sample article',
     sampleCta: 'Try for free →',
     sampleCtaLoggedIn: 'Create your own article →',
@@ -112,7 +101,6 @@ const pageTranslations = {
     cta1: 'Try for free →', cta2: 'View pricing',
     ctaNote: 'No credit card · First article free',
     intBadge: 'Trusted integrations',
-    s3l: 'RU, KZ, EN, ES, PT, AR, FR, DE',
     howTitle: 'How it works',
     steps: [{ n:'01', t:'Enter topic', d:'Write the title of your article or paper' },{ n:'02', t:'Choose language', d:'Russian, Kazakh, English, Spanish and more' },{ n:'03', t:'AI creates a draft', d:'The platform creates a structured draft for you to refine' },{ n:'04', t:'Review and export', d:'Edit the draft and check your institution’s requirements before submitting' }],
     whyTitle: 'Why students choose us',
@@ -142,9 +130,6 @@ const pageTranslations = {
     sampleDisclaimer: 'Texto de demostración. Los datos, cifras y referencias pueden ser ilustrativos; verifícalos en las fuentes originales antes de usarlos.',
     responsibleTitle: 'La IA ayuda a estudiar, pero no sustituye tu trabajo',
     responsibleDesc: 'Verifica los datos y las fuentes, y sigue las normas académicas de tu institución.',
-    statTypes: 'tipos de artículo',
-    statFormats: 'formatos de exportación',
-    publicArticles: 'Artículos públicos',
     sampleHeader: 'ForStudents — Artículo de ejemplo',
     sampleCta: 'Probar gratis →',
     sampleCtaLoggedIn: 'Crear mi artículo →',
@@ -154,7 +139,6 @@ const pageTranslations = {
     cta1: 'Probar gratis →', cta2: 'Ver precios',
     ctaNote: 'Sin tarjeta · Primer artículo gratis',
     intBadge: 'Integraciones de confianza',
-    s3l: 'RU, KZ, EN, ES, PT, AR, FR, DE',
     howTitle: 'Cómo funciona',
     steps: [{ n:'01', t:'Escribe el tema', d:'Introduce el título de tu artículo' },{ n:'02', t:'Elige el idioma', d:'Español, inglés, ruso y más' },{ n:'03', t:'La IA crea un borrador', d:'La plataforma crea un borrador estructurado para que lo revises' },{ n:'04', t:'Revisa y exporta', d:'Edita el borrador y comprueba las normas de tu institución antes de entregarlo' }],
     whyTitle: 'Por qué nos eligen',
@@ -184,9 +168,6 @@ const pageTranslations = {
     sampleDisclaimer: 'Texto de demonstração. Fatos, números e referências podem ser ilustrativos; verifique as fontes originais antes de usar.',
     responsibleTitle: 'A IA apoia seus estudos, mas não substitui seu trabalho',
     responsibleDesc: 'Confira os fatos e as fontes e siga as regras de integridade acadêmica da sua instituição.',
-    statTypes: 'tipos de artigo',
-    statFormats: 'formatos de exportação',
-    publicArticles: 'Artigos públicos',
     sampleHeader: 'ForStudents — Artigo de exemplo',
     sampleCta: 'Experimentar grátis →',
     sampleCtaLoggedIn: 'Criar meu artigo →',
@@ -196,7 +177,6 @@ const pageTranslations = {
     cta1: 'Experimentar grátis →', cta2: 'Ver preços',
     ctaNote: 'Sem cartão · Primeiro artigo grátis',
     intBadge: 'Integrações confiáveis',
-    s3l: 'RU, KZ, EN, ES, PT, AR, FR, DE',
     howTitle: 'Como funciona',
     steps: [{ n:'01', t:'Insira o tema', d:'Escreva o título do seu artigo' },{ n:'02', t:'Escolha o idioma', d:'Português, inglês, russo e mais' },{ n:'03', t:'A IA cria um rascunho', d:'A plataforma cria um rascunho estruturado para você revisar' },{ n:'04', t:'Revise e exporte', d:'Edite o rascunho e confira as regras da sua instituição antes de entregar' }],
     whyTitle: 'Por que nos escolhem',
@@ -226,9 +206,6 @@ const pageTranslations = {
     sampleDisclaimer: 'نص تجريبي. قد تكون الحقائق والأرقام والمراجع توضيحية؛ تحقّق من المصادر الأصلية قبل الاستخدام.',
     responsibleTitle: 'يساعدك الذكاء الاصطناعي على الدراسة ولا يحل محل عملك',
     responsibleDesc: 'تحقّق من الحقائق والمصادر والتزم بقواعد النزاهة الأكاديمية في مؤسستك.',
-    statTypes: 'أنواع للمقالات',
-    statFormats: 'صيغ للتصدير',
-    publicArticles: 'مقالات منشورة',
     sampleHeader: 'ForStudents — مقالة نموذجية',
     sampleCta: 'جرّب مجاناً ←',
     sampleCtaLoggedIn: 'إنشاء مقالتي ←',
@@ -238,7 +215,6 @@ const pageTranslations = {
     cta1: 'جرّب مجاناً ←', cta2: 'عرض الأسعار',
     ctaNote: 'بدون بطاقة · المقالة الأولى مجانية',
     intBadge: 'تكاملات موثوقة',
-    s3l: 'RU, KZ, EN, ES, PT, AR, FR, DE',
     howTitle: 'كيف يعمل',
     steps: [{ n:'01', t:'أدخل الموضوع', d:'اكتب عنوان مقالتك' },{ n:'02', t:'اختر اللغة', d:'العربية والإنجليزية والروسية وغيرها' },{ n:'03', t:'ينشئ الذكاء الاصطناعي مسودة', d:'تنشئ المنصة مسودة منظمة لتراجعها وتحررها' },{ n:'04', t:'راجع النص وصدّره', d:'حرّر المسودة وتحقق من متطلبات مؤسستك قبل التسليم' }],
     whyTitle: 'لماذا يختارنا الطلاب',
@@ -268,9 +244,6 @@ const pageTranslations = {
     sampleDisclaimer: 'Texte de démonstration. Les faits, chiffres et références peuvent être illustratifs ; vérifiez les sources originales avant utilisation.',
     responsibleTitle: 'L’IA accompagne vos études, sans remplacer votre travail',
     responsibleDesc: 'Vérifiez les faits et les sources, et respectez les règles d’intégrité académique de votre établissement.',
-    statTypes: 'types d’articles',
-    statFormats: 'formats d’export',
-    publicArticles: 'Articles publics',
     sampleHeader: 'ForStudents — Article exemple',
     sampleCta: 'Essayer gratuitement →',
     sampleCtaLoggedIn: 'Créer mon article →',
@@ -280,7 +253,6 @@ const pageTranslations = {
     cta1: 'Essayer gratuitement →', cta2: 'Voir les tarifs',
     ctaNote: 'Sans carte · Premier article gratuit',
     intBadge: 'Intégrations de confiance',
-    s3l: 'RU, KZ, EN, ES, PT, AR, FR, DE',
     howTitle: 'Comment ça marche',
     steps: [{ n:'01', t:'Entrez le sujet', d:'Écrivez le titre de votre article' },{ n:'02', t:'Choisissez la langue', d:'Français, allemand, anglais et plus' },{ n:'03', t:"L'IA crée un brouillon", d:'La plateforme crée un brouillon structuré à réviser' },{ n:'04', t:'Vérifiez et exportez', d:'Modifiez le brouillon et vérifiez les consignes de votre établissement avant de le rendre' }],
     whyTitle: 'Pourquoi les étudiants nous choisissent',
@@ -310,9 +282,6 @@ const pageTranslations = {
     sampleDisclaimer: 'Demotext. Fakten, Zahlen und Quellenangaben können beispielhaft sein; prüfen Sie die Originalquellen vor der Verwendung.',
     responsibleTitle: 'KI unterstützt Ihr Studium, ersetzt aber nicht Ihre eigene Arbeit',
     responsibleDesc: 'Prüfen Sie Fakten und Quellen und halten Sie die Regeln zur akademischen Integrität Ihrer Hochschule ein.',
-    statTypes: 'Artikeltypen',
-    statFormats: 'Exportformate',
-    publicArticles: 'Veröffentlichte Artikel',
     sampleHeader: 'ForStudents — Beispielartikel',
     sampleCta: 'Kostenlos ausprobieren →',
     sampleCtaLoggedIn: 'Meinen Artikel erstellen →',
@@ -322,7 +291,6 @@ const pageTranslations = {
     cta1: 'Kostenlos ausprobieren →', cta2: 'Preise ansehen',
     ctaNote: 'Keine Karte · Erster Artikel kostenlos',
     intBadge: 'Vertrauenswürdige Integrationen',
-    s3l: 'RU, KZ, EN, ES, PT, AR, FR, DE',
     howTitle: 'Wie es funktioniert',
     steps: [{ n:'01', t:'Thema eingeben', d:'Schreiben Sie den Titel Ihrer Arbeit' },{ n:'02', t:'Sprache wählen', d:'Deutsch, Französisch, Englisch und mehr' },{ n:'03', t:'KI erstellt einen Entwurf', d:'Die Plattform erstellt einen strukturierten Entwurf zur Überarbeitung' },{ n:'04', t:'Prüfen und exportieren', d:'Überarbeiten Sie den Entwurf und prüfen Sie die Vorgaben Ihrer Hochschule vor der Abgabe' }],
     whyTitle: 'Warum Studierende uns wählen',
@@ -505,7 +473,6 @@ export default function HomePage() {
   const [loggedIn, setLoggedIn] = useState(false)
   const [authLoading, setAuthLoading] = useState(true)
   const [scrolled, setScrolled] = useState(false)
-  const [articleCount, setArticleCount] = useState<number | null>(null)
   const [showScrollTop, setShowScrollTop] = useState(false)
   const [hli, setHli] = useState(0)
   const [hphase, setHphase] = useState(0)
@@ -521,13 +488,6 @@ export default function HomePage() {
       setShowScrollTop(window.scrollY > 400)
     }
     window.addEventListener('scroll', onScroll, { passive: true })
-    fetch('/api/stats').then(async response => {
-      if (!response.ok) return
-      const data: { articles?: unknown } = await response.json()
-      if (typeof data.articles === 'number' && Number.isInteger(data.articles) && data.articles >= 0) {
-        setArticleCount(data.articles)
-      }
-    }).catch(() => {})
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
@@ -548,17 +508,6 @@ export default function HomePage() {
     document.querySelectorAll('.fade-up, .stagger-item').forEach(el => obs.observe(el))
     return () => obs.disconnect()
   }, [])
-
-  const formatCount = (n: number) => new Intl.NumberFormat(
-    locale === 'kz' ? 'kk-KZ' : locale === 'ar' ? 'ar-SA' : locale === 'de' ? 'de-DE' : locale === 'fr' ? 'fr-FR' : locale === 'es' ? 'es-ES' : locale === 'pt' ? 'pt-BR' : locale === 'en' ? 'en-US' : 'ru-RU',
-  ).format(n)
-
-  const stats = [
-    { v: articleCount === null ? '—' : formatCount(articleCount), l: p.publicArticles },
-    { v: '8', l: p.s3l },
-    { v: '4', l: p.statTypes },
-    { v: '2', l: p.statFormats },
-  ]
 
   return (
     <main style={{ fontFamily: "'Segoe UI', Arial, sans-serif", background: isDark ? '#0f172a' : '#fff', color: lt, minHeight: '100vh' }}>
@@ -608,25 +557,17 @@ export default function HomePage() {
         .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(99,102,241,0.45); }
         .btn-ghost { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); backdrop-filter: blur(8px); transition: all 0.2s ease; }
         .btn-ghost:hover { background: rgba(255,255,255,0.18); }
-        .stat-glass { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(10px); transition: background 0.2s; }
-        .stat-glass:hover { background: rgba(255,255,255,0.13); }
-        .stats-pad { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        .stats-pad > div { min-width: 0; }
         .sample-disclaimer { max-width: 780px; margin: 18px auto 0; padding: 12px 16px; border: 1px solid ${isDark ? 'rgba(251,191,36,0.28)' : '#fde68a'}; border-radius: 12px; background: ${isDark ? 'rgba(120,53,15,0.18)' : '#fffbeb'}; color: ${isDark ? '#fde68a' : '#854d0e'}; font-size: 13px; line-height: 1.6; text-align: left; }
         .responsible-card { max-width: 960px; margin: 0 auto; display: flex; align-items: flex-start; gap: 18px; padding: 24px 28px; border: 1px solid ${ld}; border-radius: 18px; background: ${lc}; box-shadow: ${isDark ? '0 1px 6px rgba(0,0,0,0.3)' : '0 1px 6px rgba(0,0,0,0.05)'}; }
         .scroll-top-btn { position:fixed; bottom:32px; right:32px; width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#2563eb,#7c3aed); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(99,102,241,0.45); transition:opacity 0.3s ease,transform 0.3s ease; z-index:999; }
         .scroll-top-btn:hover { transform:translateY(-3px) scale(1.08); box-shadow:0 8px 28px rgba(99,102,241,0.55); }
         .scroll-top-btn svg { width:20px; height:20px; fill:none; stroke:#fff; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
         @media (max-width: 1024px) {
-          .stats-pad { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
         }
         @media (max-width: 600px) {
           .mobile-hide { display: none !important; }
           .mobile-nav-pad { padding: 0 16px !important; }
           .hero-pad { padding: 80px 24px 90px !important; }
-          .stats-section { padding: 0 !important; }
-          .stats-pad { padding: 20px 16px 48px !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-          .stats-pad > div { min-width: 0 !important; max-width: none !important; padding: 18px 12px !important; }
           .section-pad { padding: 70px 24px !important; }
           .grid-1col { grid-template-columns: 1fr !important; }
           .grid-2col { grid-template-columns: 1fr 1fr !important; }
@@ -762,18 +703,6 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* STATS - continuation of dark hero */}
-      <section className="stats-section" style={{ background: 'linear-gradient(180deg, #1d4ed8 0%, #0f172a 100%)', padding: '56px 60px 56px' }}>
-        <div className="stats-pad" style={{ display: 'grid', justifyContent: 'center', gap: 16, maxWidth: 960, margin: '0 auto' }}>
-          {stats.map((s, i) => (
-            <div key={i} className="stat-glass mobile-stats" style={{ textAlign: 'center', padding: '22px 16px', borderRadius: 16 }}>
-              <div style={{ fontSize: 28, fontWeight: 900, color: '#fff', letterSpacing: '-0.5px' }}>{s.v}</div>
-              <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 5 }}>{s.l}</div>
-            </div>
-          ))}
         </div>
       </section>
 
