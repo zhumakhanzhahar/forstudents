@@ -5,9 +5,10 @@
 html, body { margin: 0 !important; padding: 0 !important; }
 * { box-sizing: border-box; }
 
-html { overflow-x: hidden; }
+html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 88px; }
 body { background: #f9fafb; color: #0f172a; min-height: 100vh; overflow-x: hidden; }
 .mobile-lang { display: none; }
+::selection { background: rgba(59, 130, 246, 0.22); color: #0f172a; }
 
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible,
 select:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible {
@@ -24,7 +25,8 @@ a, button, input, textarea, select, [role="button"] {
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: #bfdbfe; border-radius: 3px; transition: background 0.2s ease; }
+::-webkit-scrollbar-thumb:hover { background: #60a5fa; }
 
 /* Animations */
 @keyframes fadeIn {
@@ -64,6 +66,42 @@ a, button, input, textarea, select, [role="button"] {
 }
 .slide-in-right { animation: slideInRight 0.25s ease; }
 
+/* Small, consistent interactions across cards and controls */
+button:not(:disabled), [role="button"]:not([aria-disabled="true"]) {
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 180ms ease, box-shadow 180ms ease;
+}
+button:not(:disabled):hover, [role="button"]:not([aria-disabled="true"]):hover {
+  filter: brightness(1.04);
+}
+button:not(:disabled):active, [role="button"]:not([aria-disabled="true"]):active {
+  transform: scale(0.97);
+}
+.plan-card {
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 260ms ease, border-color 260ms ease;
+}
+.plan-card.g-reveal.visible:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 48px rgba(37, 99, 235, 0.16) !important;
+}
+.plan-card.plan-highlight.g-reveal.visible:hover {
+  box-shadow: 0 22px 56px rgba(37, 99, 235, 0.4) !important;
+}
+main .feature-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 16px 36px rgba(37, 99, 235, 0.12) !important;
+}
+main .step-card:hover, main .review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1) !important;
+}
+.faq-item {
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+.faq-item:hover {
+  transform: translateX(3px);
+  box-shadow: -3px 0 0 #3b82f6;
+}
+
 /* Progress bar animation */
 @keyframes progressPulse {
   0%   { background-position: 0% 50%; }
@@ -94,6 +132,7 @@ a, button, input, textarea, select, [role="button"] {
 }
 
   @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
     *, *::before, *::after {
       scroll-behavior: auto !important;
       animation-duration: 0.01ms !important;
