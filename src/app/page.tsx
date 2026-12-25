@@ -653,9 +653,9 @@ export default function HomePage() {
           <span style={{ fontWeight: 800, fontSize: 18, color: scrolled ? lbrand : '#fff' }}>ForStudents</span>
         </div>
         <div className="mobile-hide" style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
-          <Link href="/" style={{ fontSize: 14, fontWeight: 500, color: scrolled ? lnav : 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{p.nav.home}</Link>
-          <Link href="/pricing" style={{ fontSize: 14, fontWeight: 500, color: scrolled ? lnav : 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{p.nav.pricing}</Link>
-          <Link href="/faq" style={{ fontSize: 14, fontWeight: 500, color: scrolled ? lnav : 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{p.nav.faq}</Link>
+          <Link href="/" className="site-nav-link" style={{ fontSize: 14, fontWeight: 500, color: scrolled ? lnav : 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{p.nav.home}</Link>
+          <Link href="/pricing" className="site-nav-link" style={{ fontSize: 14, fontWeight: 500, color: scrolled ? lnav : 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{p.nav.pricing}</Link>
+          <Link href="/faq" className="site-nav-link" style={{ fontSize: 14, fontWeight: 500, color: scrolled ? lnav : 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{p.nav.faq}</Link>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <button onClick={toggleDark} aria-label={isDark ? 'Light mode' : 'Dark mode'} style={{ width: 36, height: 36, borderRadius: 8, border: scrolled ? `1px solid ${ld}` : '1px solid rgba(255,255,255,0.2)', background: 'transparent', cursor: 'pointer', fontSize: 17, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s', flexShrink: 0 }}>

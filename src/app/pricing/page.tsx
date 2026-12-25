@@ -391,16 +391,16 @@ export default function PricingPage() {
         <div className="pricing-nav-links" style={{ display: 'flex', gap: 24 }}>
           {isLoggedIn ? (
             <>
-              <Link href="/dashboard" style={{ color: c.textMuted, textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>{p.nav.dashboard}</Link>
-              <Link href="/articles" style={{ color: c.textMuted, textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>{p.nav.articles}</Link>
-              <Link href="/pricing" style={{ color: c.primary, textDecoration: 'none', fontSize: 14, fontWeight: 700 }}>{p.nav.pricing}</Link>
-              <Link href="/faq" style={{ color: c.textMuted, textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>{p.nav.faq}</Link>
+              <Link href="/dashboard" className="site-nav-link" style={{ color: c.textMuted, textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>{p.nav.dashboard}</Link>
+              <Link href="/articles" className="site-nav-link" style={{ color: c.textMuted, textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>{p.nav.articles}</Link>
+              <Link href="/pricing" className="site-nav-link" style={{ color: c.primary, textDecoration: 'none', fontSize: 14, fontWeight: 700 }}>{p.nav.pricing}</Link>
+              <Link href="/faq" className="site-nav-link" style={{ color: c.textMuted, textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>{p.nav.faq}</Link>
             </>
           ) : (
             <>
-              <Link href="/" style={{ color: c.textMuted, textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>{p.nav.home}</Link>
-              <Link href="/pricing" style={{ color: c.primary, textDecoration: 'none', fontSize: 14, fontWeight: 700 }}>{p.nav.pricing}</Link>
-              <Link href="/faq" style={{ color: c.textMuted, textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>{p.nav.faq}</Link>
+              <Link href="/" className="site-nav-link" style={{ color: c.textMuted, textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>{p.nav.home}</Link>
+              <Link href="/pricing" className="site-nav-link" style={{ color: c.primary, textDecoration: 'none', fontSize: 14, fontWeight: 700 }}>{p.nav.pricing}</Link>
+              <Link href="/faq" className="site-nav-link" style={{ color: c.textMuted, textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>{p.nav.faq}</Link>
             </>
           )}
         </div>
